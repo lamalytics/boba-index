@@ -53,10 +53,10 @@ Optional for the data angle: wait time in minutes.
 - [ ] Render the scorecard frames and end card with `render.py` (built once the theme is picked).
 
 ### Voiceover (DJI Mic Mini)
-**Best quality:** receiver + **Lightning adapter** plugged into the iPhone (24-bit). Bluetooth straight to the phone works without the adapter, but it's 16-bit and needs a third-party app, not the Camera app. If your box didn't include the Lightning adapter, test Bluetooth once against the adapter route before buying.
+**Setup:** receiver + **Lightning adapter** plugged into the iPhone (24-bit). Skip Bluetooth: it drops to 16-bit and doesn't work with the Camera app.
 
 - [ ] Quiet room. A closet full of clothes or a blanket over your head and phone kills the echo.
-- [ ] Clip the transmitter about 15-20 cm from your mouth. Noise cancellation: **Basic** in a quiet room (Strong can sound processed). You set it in the Mimo app; it's locked to Strong over direct Bluetooth.
+- [ ] Clip the transmitter about 15-20 cm from your mouth. Noise cancellation: **Basic** in a quiet room (Strong can sound processed). Set it in the DJI Mimo app or with the transmitter's power button.
 - [ ] Record with **CapCut > Audio > Voiceover**, one line at a time, 3 takes each. Do a 5-second test and listen back with headphones first.
 - [ ] **"Certified!"**: same words, same energy, same pitch every episode. Record it fresh each time but match your best take. Keep that take as a reference in `audio/certified_reference.m4a`.
 
@@ -77,4 +77,3 @@ Change one thing at a time and compare stayed-to-watch:
 | Item | Why | Approx. |
 |---|---|---|
 | Mini tripod with phone clamp | Rig A | $15-25 |
-| DJI Mic Mini Lightning adapter | 24-bit VO through the receiver | check DJI store |
