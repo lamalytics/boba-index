@@ -15,6 +15,13 @@ Gear: iPhone 14 Pro (camera), DJI Mic Mini (voiceover only). Faceless: hands and
 
 ---
 
+## Framing rule (from the POV mockup)
+From **7 s to 30 s** the scorecard covers the middle of the screen (about y 330-1130 of 1920), and the Shorts buttons and title sit on the right edge and bottom. So for every shot after the intro:
+- **Keep the drink in the lower third of the frame**: tilt the phone up a little so the cup sits low.
+- Pearl close-ups and receipts: hold them **low in frame**, below the card.
+- The first 7 s are clean: frame the hook and intro normally.
+See `mockups/pov/pov_mockup.mp4` (drawn stand-ins) for timing.
+
 ## 1. Before you leave (5 min)
 - [ ] Phone charged, 10+ GB free, lens wiped.
 - [ ] Settings > Camera > Record Video: **4K 30**, **HDR Video OFF**. Turn **Macro Control ON**.
@@ -62,7 +69,8 @@ Optional for the data angle: wait time in minutes.
 
 ### Edit (CapCut, 9:16)
 - [ ] Lay the clips on the timeline in the order shown at the top.
-- [ ] Scorecard frames 1-5 as overlays at 7 s / 12 s / 16 s / 19 s / 22 s; the end card at 27 s.
+- [ ] **Motion (easiest):** drop `overlay_greenscreen.mp4` on a track above the footage at 0:00, then Chroma Key → pick the green. (Or `overlay_alpha.mov` if your editor keeps transparency.)
+- [ ] **Or static:** scorecard frames 1-5 at 7 s / 12 s / 16 s / 19 s / 22 s, end card at 27 s.
 - [ ] VO on its own track. Keep in-shop sound (ice, straw punch, sip) underneath at about **-20 dB** for texture.
 - [ ] Auto-captions on. Keep text out of the bottom ~300 px and the right edge (Shorts buttons).
 - [ ] Title: `Boba Index: <Shop>, <City> <ST>. Certified?`

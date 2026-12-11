@@ -7,7 +7,10 @@ Boba Index = pearls /30 + tea /30 + sweetness /20 + value /20. A score of 90+ ge
 | Path | What it is |
 |---|---|
 | `boba_index.py` | Validate a drink, save it, rank every shop (national + metro) |
-| `render.py` | Scorecard frames + leaderboard end card as transparent PNGs *(built once a theme is picked)* |
+| `render.py` | Speed Gauge scorecard frames + leaderboard end card (transparent PNGs). `PALETTE` setting: brown_sugar, matcha, taro, thai_tea, milk_ink |
+| `motion.py` | 30 s animated overlay timed to the script: `overlay_alpha.mov` + `overlay_greenscreen.mp4` |
+| `thumbnail.py` | Cover image from a still: "CERTIFIED?" tease, never shows the score |
+| `docs/recording-guide.md` | A+B rig shoot plan, framing rule, voiceover setup |
 | `templates/episode_script.md` | 30-second running order, VO lines, shot list |
 | `supabase/migrations/001_drinks.sql` | The `drinks` table (already applied to the `boba-index` project) |
 | `data/boba_index_log.csv` | Offline copy / backup of the log (headers only to start) |
@@ -32,6 +35,16 @@ board.head(10)
 - A bad score (e.g. `pearls_30=35`) raises an error, and the database rejects it too.
 - Settings at the top of `boba_index.py`: `CERTIFIED_THRESHOLD = 90`, `LEADERBOARD_DRINK = "control"`.
 - Or tell Claude your scores and it adds them through the Supabase connector.
+
+## Make the overlays for an episode
+```python
+import render, motion, thumbnail
+render.render_episode(1)          # overlays/ep001/01_pearls.png ... 06_leaderboard.png
+motion.render_motion_episode(1)   # overlays/ep001/overlay_alpha.mov + overlay_greenscreen.mp4
+# thumbnail: export a still from your hold shot first
+thumbnail.render_thumbnail("still.jpg", drink_row_dict, "overlays/ep001/thumbnail.jpg")
+```
+Needs `ffmpeg` installed for motion (`brew install ffmpeg` on a Mac).
 
 ## Good to know
 - Free Supabase projects **pause after ~7 days with no activity**. Unpause in the dashboard; no data is lost.
