@@ -1,0 +1,67 @@
+BOBA INDEX: SHOOT DAY CHECKLIST
+(hands + drink only, no face, no mic in the shop)
+
+TIMELINE (30 s)
+0-2s: B handheld, FIRST SIP (hook)
+2-7s: receipt, menu, cups on table
+7-22s: A table: pearls, swirl, 2nd sip (scorecard on screen)
+22-27s: A hold shot (Index + stamp)
+27-30s: A hold shot (leaderboard)
+
+FRAMING RULE
+After 7s, keep the drink in the LOWER THIRD of the frame (scorecard covers the middle)
+Pearl close-ups + receipt: hold them low too
+First 7s: frame normally
+
+BEFORE YOU LEAVE
+Phone charged, 10+ GB free, lens wiped
+Camera: 4K 30, HDR Video OFF, Macro Control ON
+Pack tripod/clamp + napkin
+Episode #, shop, city written down
+
+AT THE COUNTER
+Order CONTROL: classic milk tea, 50% sugar, regular ice, regular size (same every time)
+Order SIGNATURE drink
+Note size (oz), price before tip, sugar, ice
+Photo of menu + receipt (2x lens, no faces)
+
+AT THE TABLE (in this order!)
+1. Set up tripod: 45°, 2x lens, cup LOW in frame, long-press to lock focus/exposure
+2. Hold shot, 10s: untouched cups (end background)
+3. FIRST SIP handheld: start recording 2s early, real first taste + 2 backup takes
+4. Pearl close-up: straw/spoon 10-15 cm from lens (macro)
+5. Swirl: switch to 4K 60, then back to 30
+6. Second sip: cup leaves frame and comes back
+7. Signature drink: repeat 3-6, shorter
+8. Storefront on the way out: Action Mode, sign only, no people
+
+SCORE IT BEFORE YOU LEAVE
+Control: pearls __/30 · tea __/30 · sweetness __/20 · value __/20
+Signature: pearls __/30 · tea __/30 · sweetness __/20 · value __/20
+Verdict line: ________
+Wait time: __ min
+
+AT HOME
+Log both drinks (add_drink or tell Claude the scores)
+If logged offline: run sync_csv_to_supabase()
+Render overlays + thumbnail (render / motion / thumbnail)
+
+VOICEOVER (DJI Mic Mini)
+Receiver + Lightning adapter in the iPhone (not Bluetooth)
+Quiet room or closet, transmitter 15-20 cm from mouth
+Noise cancellation: Basic
+CapCut > Audio > Voiceover, one line at a time, 3 takes each
+5-second test first, listen with headphones
+"Certified!": same energy every time
+
+EDIT (CapCut 9:16)
+Clips in timeline order
+Green-screen overlay at 0:00 > Chroma Key > pick green
+Shop sounds under VO at about -20 dB
+Captions in the middle, clear of the right-side buttons and bottom title
+Title: Boba Index: <Shop>, <City> <ST>. Certified?
+
+THIS EPISODE'S TEST (one change only)
+Ep 1-2: handheld sip hook
+Ep 3: straw-punch hook
+Ep 4: overhead angle

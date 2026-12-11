@@ -1,5 +1,7 @@
 # Recording guide: A + B rig, voiceover at home
 
+Phone version: `docs/shoot-day-checklist.txt` (paste into Apple Notes, select all, tap Checklist).
+
 Gear: iPhone 14 Pro (camera), DJI Mic Mini (voiceover only). Faceless: hands and drink only. No mic in the shop.
 
 - **Rig A, table mount:** mini tripod or clamp, phone vertical, cup at about 45°. Used for most of the video.
@@ -57,7 +59,8 @@ Optional for the data angle: wait time in minutes.
 
 ### Log + render
 - [ ] `bi.add_drink({...})` for both drinks (or tell Claude the numbers).
-- [ ] Render the scorecard frames and end card with `render.py` (built once the theme is picked).
+- [ ] Logged offline? Run `bi.sync_csv_to_supabase()` first.
+- [ ] Render: `render.render_episode(N)`, `motion.render_motion_episode(N)`, `thumbnail.render_thumbnail(...)`.
 
 ### Voiceover (DJI Mic Mini)
 **Setup:** receiver + **Lightning adapter** plugged into the iPhone (24-bit). Skip Bluetooth: it drops to 16-bit and doesn't work with the Camera app.
@@ -72,7 +75,7 @@ Optional for the data angle: wait time in minutes.
 - [ ] **Motion (easiest):** drop `overlay_greenscreen.mp4` on a track above the footage at 0:00, then Chroma Key → pick the green. (Or `overlay_alpha.mov` if your editor keeps transparency.)
 - [ ] **Or static:** scorecard frames 1-5 at 7 s / 12 s / 16 s / 19 s / 22 s, end card at 27 s.
 - [ ] VO on its own track. Keep in-shop sound (ice, straw punch, sip) underneath at about **-20 dB** for texture.
-- [ ] Auto-captions on. Keep text out of the bottom ~300 px and the right edge (Shorts buttons).
+- [ ] Auto-captions on. Keep them in the middle: clear of the right-side buttons (~190 px) and the bottom title area.
 - [ ] Title: `Boba Index: <Shop>, <City> <ST>. Certified?`
 
 ## 6. One test per episode
