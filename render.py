@@ -1,0 +1,214 @@
+"""Boba Index overlays: "Speed Gauge" theme (mockups #21-25).
+
+Transparent 1080x1920 PNGs to drop onto the video in CapCut / Premiere.
+
+    import render
+    render.render_episode(1)          # -> overlays/ep001/01_pearls.png ... 06_leaderboard.png
+
+Frames 1-4 reveal one part each; frame 5 reveals the Boba Index (+ stamp if Certified);
+frame 6 is the national leaderboard end card.
+"""
+import math
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+import boba_index as bi
+
+# ---- settings -------------------------------------------------------------
+PALETTE = "brown_sugar"     # brown_sugar | matcha | taro | thai_tea | milk_ink
+OUT_ROOT = Path(__file__).parent / "overlays"
+
+PALETTES = {
+    "brown_sugar": dict(card=(59, 42, 30), text=(244, 230, 208), sub=(200, 175, 145), accent=(217, 160, 102)),
+    "matcha":      dict(card=(40, 56, 38), text=(238, 243, 226), sub=(185, 205, 170), accent=(155, 197, 61)),
+    "taro":        dict(card=(60, 45, 87), text=(241, 233, 255), sub=(200, 185, 230), accent=(201, 167, 255)),
+    "thai_tea":    dict(card=(78, 42, 20), text=(255, 241, 224), sub=(240, 195, 150), accent=(255, 140, 43)),
+    "milk_ink":    dict(card=(255, 255, 255), text=(27, 27, 27), sub=(110, 100, 90), accent=(228, 87, 46)),
+}
+W, H = 1080, 1920
+FONTS = Path(__file__).parent / "fonts"
+BOLD, REG = "Poppins-Bold.ttf", "Poppins-Regular.ttf"
+
+# Layout (pixels on the 1080x1920 frame). Card sits above the Shorts caption/button area.
+CARD = (60, 800, 1020, 1660)
+CARD_TEXT_WIDTH = 860
+GAUGE = (540, 1150, 250)                  # centre x, centre y, radius
+GAUGE_NUMBER_BOX = (400, 960, 680, 1110)  # where the Index number appears
+STAMP_CENTER, STAMP_SIZE = (900, 790), 120
+STAMP_BOX = (830, 660, 970, 770)          # area only the stamp ever touches (above the card)
+LABELS = {"pearls_30": "Pearls", "tea_30": "Tea", "sweetness_20": "Sweetness", "value_20": "Value"}
+FRAME_NAMES = ["01_pearls.png", "02_tea.png", "03_sweetness.png", "04_value.png", "05_index.png"]
+
+
+# ---- helpers --------------------------------------------------------------
+def _font(name, size):
+    return ImageFont.truetype(str(FONTS / name), size)
+
+
+def fit_font(text: str, max_width: int, size: int, name: str = BOLD) -> ImageFont.FreeTypeFont:
+    """Largest font (<= size) that fits text into max_width."""
+    while size > 12 and _font(name, size).getlength(text) > max_width:
+        size -= 2
+    return _font(name, size)
+
+
+def _pal(palette):
+    if palette not in PALETTES:
+        raise ValueError(f"palette must be one of {list(PALETTES)}, got {palette!r}")
+    return PALETTES[palette]
+
+
+def _mix(a, b, t):
+    return tuple(int(a[i] * (1 - t) + b[i] * t) for i in range(3))
+
+
+def _rgba(c, a=255):
+    return (*c[:3], a)
+
+
+def _pearl(d, cx, cy, r, color):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=_rgba(color))
+    d.ellipse([cx - r * .55, cy - r * .6, cx - r * .1, cy - r * .2], fill=_rgba(_mix(color, (255, 255, 255), .6), 200))
+
+
+def _stamp_image(color, size=STAMP_SIZE, angle=14):
+    S = size
+    im = Image.new("RGBA", (S * 3, S * 3), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx = cy = S * 1.5
+    r, r2 = S, S * .8
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=_rgba(color), width=int(S * .07))
+    d.ellipse([cx - r2, cy - r2, cx + r2, cy + r2], outline=_rgba(color), width=int(S * .03))
+    d.text((cx, cy + S * .08), "CERTIFIED", font=fit_font("CERTIFIED", int(r2 * 1.75), int(S * .34)),
+           fill=_rgba(color), anchor="mm")
+    _pearl(d, cx, cy - S * .42, S * .15, color)
+    d.text((cx, cy + S * .45), "BOBA INDEX", font=_font(BOLD, int(S * .13)), fill=_rgba(color), anchor="mm")
+    a = np.array(im)
+    rng = np.random.default_rng(3)                       # fixed seed: same ink texture every episode
+    a[..., 3] = (a[..., 3] * (rng.random(a.shape[:2]) > .10)).astype(np.uint8)
+    return Image.fromarray(a).rotate(angle, expand=True, resample=Image.BICUBIC)
+
+
+def _paste_center(base, im, cx, cy):
+    base.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+
+def _card(d, P):
+    d.rounded_rectangle(CARD, 40, fill=_rgba(P["card"], 240))
+    d.rounded_rectangle([360, 770, 720, 830], 30, fill=_rgba(P["accent"]))
+    d.text((540, 800), "BOBA INDEX", font=_font(BOLD, 34), fill=_rgba(P["card"]), anchor="mm")
+
+
+# ---- public ---------------------------------------------------------------
+def render_stamp(out, palette: str = PALETTE) -> Path:
+    """The Certified stamp on its own (for thumbnails or a separate overlay)."""
+    out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
+    _stamp_image(_pal(palette)["accent"], size=300).save(out)
+    return out
+
+
+def render_scorecard(drink: dict, out_dir, palette: str = PALETTE) -> list:
+    """Five frames: one part revealed per frame, then the Index (+ stamp if Certified)."""
+    P = _pal(palette)
+    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    track = _mix(P["card"], P["text"], .18)
+    tile_bg = _mix(P["card"], P["text"], .07)
+    index = int(sum(int(drink[k]) for k in bi.PARTS))
+    shop_line = f"{drink['shop_name']} · {drink['city']}, {drink['state']}"
+    cx, cy, r = GAUGE
+    paths = []
+    for frame in range(1, 6):
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        _card(d, P)
+        final = frame == 5
+        d.arc([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=_rgba(track), width=44)
+        if final:
+            d.arc([cx - r, cy - r, cx + r, cy + r], 180, 180 + 180 * index / 100, fill=_rgba(P["accent"]), width=44)
+        ang = math.radians(180 + 180 * (index / 100 if final else 0))
+        d.line([(cx, cy), (cx + (r - 60) * math.cos(ang), cy + (r - 60) * math.sin(ang))], fill=_rgba(P["text"]), width=10)
+        d.ellipse([cx - 18, cy - 18, cx + 18, cy + 18], fill=_rgba(P["text"]))
+        d.text((cx, cy - 110), str(index) if final else "?", font=_font(BOLD, 120),
+               fill=_rgba(P["text"] if final else P["sub"]), anchor="mm")
+        d.text((cx, cy + 50), shop_line, font=fit_font(shop_line, CARD_TEXT_WIDTH, 34, REG), fill=_rgba(P["sub"]), anchor="mm")
+        for i, (col, mx) in enumerate(bi.PARTS.items()):
+            x0, y0 = 95 + (i % 2) * 455, 1250 + (i // 2) * 195
+            shown = i < frame
+            d.rounded_rectangle([x0, y0, x0 + 430, y0 + 175], 24, fill=_rgba(tile_bg))
+            d.text((x0 + 28, y0 + 38), LABELS[col].upper(), font=_font(BOLD, 28), fill=_rgba(P["sub"]), anchor="lm")
+            d.rounded_rectangle([x0 + 28, y0 + 148, x0 + 402, y0 + 158], 5, fill=_rgba(track))
+            if shown:
+                s = int(drink[col])
+                d.text((x0 + 28, y0 + 100), str(s), font=_font(BOLD, 72), fill=_rgba(P["text"]), anchor="lm")
+                d.text((x0 + 28 + _font(BOLD, 72).getlength(str(s)) + 12, y0 + 112), f"/{mx}",
+                       font=_font(REG, 32), fill=_rgba(P["sub"]), anchor="lm")
+                d.rounded_rectangle([x0 + 28, y0 + 148, x0 + 28 + 374 * s / mx, y0 + 158], 5, fill=_rgba(P["accent"]))
+            else:
+                d.text((x0 + 28, y0 + 100), "–", font=_font(BOLD, 72), fill=_rgba(track), anchor="lm")
+        if final and index >= bi.CERTIFIED_THRESHOLD:
+            _paste_center(im, _stamp_image(P["accent"]), *STAMP_CENTER)
+        p = out_dir / FRAME_NAMES[frame - 1]
+        im.save(p)
+        paths.append(p)
+    return paths
+
+
+def _key(shop, city, state):
+    return (" ".join(str(shop).split()).casefold(), " ".join(str(city).split()).casefold(), str(state).strip().upper())
+
+
+def leaderboard_rows(board, highlight: tuple, top_n: int = 5) -> list:
+    """Rows for the end card: the top N; if the highlighted shop isn't in it, it replaces the last slot."""
+    rows = board.to_dict("records")
+    target = _key(*highlight)
+    for row in rows:
+        row["highlight"] = _key(row["shop_name"], row["city"], row["state"]) == target
+    top = rows[:top_n]
+    if not any(r["highlight"] for r in top):
+        hit = [r for r in rows if r["highlight"]]
+        if hit:
+            top = rows[:top_n - 1] + hit[:1]
+    return top
+
+
+def render_leaderboard(board, highlight: tuple, out, palette: str = PALETTE) -> Path:
+    """National leaderboard end card with this episode's shop highlighted."""
+    P = _pal(palette)
+    out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    _card(d, P)
+    d.text((540, 885), "NATIONAL LEADERBOARD", font=_font(BOLD, 44), fill=_rgba(P["text"]), anchor="mm")
+    for i, row in enumerate(leaderboard_rows(board, highlight)):
+        y0 = 950 + i * 128
+        hi = row["highlight"]
+        fg, sub = (P["card"], P["card"]) if hi else (P["text"], P["sub"])
+        d.rounded_rectangle([95, y0, 985, y0 + 112], 22,
+                            fill=_rgba(P["accent"] if hi else _mix(P["card"], P["text"], .07)))
+        d.text((130, y0 + 56), f"#{int(row['national_rank'])}", font=_font(BOLD, 44), fill=_rgba(fg), anchor="lm")
+        d.text((250, y0 + 38), row["shop_name"], font=fit_font(row["shop_name"], 520, 38), fill=_rgba(fg), anchor="lm")
+        d.text((250, y0 + 82), f"{row['city']}, {row['state']} · #{int(row['metro_rank'])} in {row['metro']}",
+               font=_font(REG, 26), fill=_rgba(sub), anchor="lm")
+        d.text((950, y0 + 56), str(int(row["boba_index"])), font=_font(BOLD, 56), fill=_rgba(fg), anchor="rm")
+        if bool(row["certified"]):
+            _pearl(d, 815, y0 + 56, 14, fg if hi else P["accent"])
+    d.text((540, 1610), "Where to next?", font=_font(BOLD, 36), fill=_rgba(P["sub"]), anchor="mm")
+    im.save(out)
+    return out
+
+
+def render_episode(episode_no: int, source: str = "supabase", csv_path=bi.CSV_PATH,
+                   out_root=OUT_ROOT, palette: str = PALETTE) -> list:
+    """Scorecard frames (control drink) + leaderboard end card into out_root/epNNN/."""
+    df = bi.load_drinks(source=source, csv_path=csv_path)
+    rows = df[(df["episode_no"] == episode_no) & (df["drink_role"] == bi.LEADERBOARD_DRINK)]
+    if rows.empty:
+        raise ValueError(f"episode {episode_no} has no {bi.LEADERBOARD_DRINK} drink logged")
+    drink = rows.iloc[-1].to_dict()
+    out_dir = Path(out_root) / f"ep{int(episode_no):03d}"
+    paths = render_scorecard(drink, out_dir, palette=palette)
+    highlight = (drink["shop_name"], drink["city"], drink["state"])
+    paths.append(render_leaderboard(bi.leaderboard(df), highlight, out_dir / "06_leaderboard.png", palette=palette))
+    return paths
