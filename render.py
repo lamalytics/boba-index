@@ -109,46 +109,70 @@ def render_stamp(out, palette: str = PALETTE) -> Path:
     return out
 
 
-def render_scorecard(drink: dict, out_dir, palette: str = PALETTE) -> list:
-    """Five frames: one part revealed per frame, then the Index (+ stamp if Certified)."""
+_STAMP_CACHE = {}
+
+
+def draw_scorecard(drink: dict, palette: str = PALETTE, reveal=(1, 1, 1, 1), gauge: float = 1.0,
+                   show_index: bool = True, stamp: float = None) -> Image.Image:
+    """One scorecard image. Used by the static frames and by motion.py.
+    reveal: per part 0 (hidden) .. 1 (full); in between counts the number up.
+    gauge: 0..1 share of the Index swept by the needle. show_index False shows "?".
+    stamp: None = no stamp; 1 = landed; >1 = bigger and fainter (mid-slam)."""
     P = _pal(palette)
-    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     track = _mix(P["card"], P["text"], .18)
     tile_bg = _mix(P["card"], P["text"], .07)
     index = int(sum(int(drink[k]) for k in bi.PARTS))
     shop_line = f"{drink['shop_name']} · {drink['city']}, {drink['state']}"
     cx, cy, r = GAUGE
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    _card(d, P)
+    swept = index * max(0.0, min(1.0, gauge))
+    d.arc([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=_rgba(track), width=44)
+    if swept > 0:
+        d.arc([cx - r, cy - r, cx + r, cy + r], 180, 180 + 180 * swept / 100, fill=_rgba(P["accent"]), width=44)
+    ang = math.radians(180 + 180 * swept / 100)
+    d.line([(cx, cy), (cx + (r - 60) * math.cos(ang), cy + (r - 60) * math.sin(ang))], fill=_rgba(P["text"]), width=10)
+    d.ellipse([cx - 18, cy - 18, cx + 18, cy + 18], fill=_rgba(P["text"]))
+    d.text((cx, cy - 110), str(round(swept)) if show_index else "?", font=_font(BOLD, 120),
+           fill=_rgba(P["text"] if show_index else P["sub"]), anchor="mm")
+    d.text((cx, cy + 50), shop_line, font=fit_font(shop_line, CARD_TEXT_WIDTH, 34, REG), fill=_rgba(P["sub"]), anchor="mm")
+    for i, (col, mx) in enumerate(bi.PARTS.items()):
+        x0, y0 = 95 + (i % 2) * 455, 1250 + (i // 2) * 195
+        k = max(0.0, min(1.0, reveal[i]))
+        d.rounded_rectangle([x0, y0, x0 + 430, y0 + 175], 24, fill=_rgba(tile_bg))
+        d.text((x0 + 28, y0 + 38), LABELS[col].upper(), font=_font(BOLD, 28), fill=_rgba(P["sub"]), anchor="lm")
+        d.rounded_rectangle([x0 + 28, y0 + 148, x0 + 402, y0 + 158], 5, fill=_rgba(track))
+        if k > 0:
+            s = round(int(drink[col]) * k)
+            d.text((x0 + 28, y0 + 100), str(s), font=_font(BOLD, 72), fill=_rgba(P["text"]), anchor="lm")
+            d.text((x0 + 28 + _font(BOLD, 72).getlength(str(s)) + 12, y0 + 112), f"/{mx}",
+                   font=_font(REG, 32), fill=_rgba(P["sub"]), anchor="lm")
+            if s:
+                d.rounded_rectangle([x0 + 28, y0 + 148, x0 + 28 + 374 * s / mx, y0 + 158], 5, fill=_rgba(P["accent"]))
+        else:
+            d.text((x0 + 28, y0 + 100), "–", font=_font(BOLD, 72), fill=_rgba(track), anchor="lm")
+    if stamp is not None and index >= bi.CERTIFIED_THRESHOLD:
+        key = (palette, round(stamp, 2))
+        if key not in _STAMP_CACHE:
+            st = _stamp_image(P["accent"])
+            if stamp != 1:
+                st = st.resize((int(st.width * stamp), int(st.height * stamp)), Image.BICUBIC)
+                a = np.array(st); a[..., 3] = (a[..., 3] * min(1.0, 1 / stamp ** 2)).astype(np.uint8)
+                st = Image.fromarray(a)
+            _STAMP_CACHE[key] = st
+        _paste_center(im, _STAMP_CACHE[key], *STAMP_CENTER)
+    return im
+
+
+def render_scorecard(drink: dict, out_dir, palette: str = PALETTE) -> list:
+    """Five frames: one part revealed per frame, then the Index (+ stamp if Certified)."""
+    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
     for frame in range(1, 6):
-        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-        _card(d, P)
         final = frame == 5
-        d.arc([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=_rgba(track), width=44)
-        if final:
-            d.arc([cx - r, cy - r, cx + r, cy + r], 180, 180 + 180 * index / 100, fill=_rgba(P["accent"]), width=44)
-        ang = math.radians(180 + 180 * (index / 100 if final else 0))
-        d.line([(cx, cy), (cx + (r - 60) * math.cos(ang), cy + (r - 60) * math.sin(ang))], fill=_rgba(P["text"]), width=10)
-        d.ellipse([cx - 18, cy - 18, cx + 18, cy + 18], fill=_rgba(P["text"]))
-        d.text((cx, cy - 110), str(index) if final else "?", font=_font(BOLD, 120),
-               fill=_rgba(P["text"] if final else P["sub"]), anchor="mm")
-        d.text((cx, cy + 50), shop_line, font=fit_font(shop_line, CARD_TEXT_WIDTH, 34, REG), fill=_rgba(P["sub"]), anchor="mm")
-        for i, (col, mx) in enumerate(bi.PARTS.items()):
-            x0, y0 = 95 + (i % 2) * 455, 1250 + (i // 2) * 195
-            shown = i < frame
-            d.rounded_rectangle([x0, y0, x0 + 430, y0 + 175], 24, fill=_rgba(tile_bg))
-            d.text((x0 + 28, y0 + 38), LABELS[col].upper(), font=_font(BOLD, 28), fill=_rgba(P["sub"]), anchor="lm")
-            d.rounded_rectangle([x0 + 28, y0 + 148, x0 + 402, y0 + 158], 5, fill=_rgba(track))
-            if shown:
-                s = int(drink[col])
-                d.text((x0 + 28, y0 + 100), str(s), font=_font(BOLD, 72), fill=_rgba(P["text"]), anchor="lm")
-                d.text((x0 + 28 + _font(BOLD, 72).getlength(str(s)) + 12, y0 + 112), f"/{mx}",
-                       font=_font(REG, 32), fill=_rgba(P["sub"]), anchor="lm")
-                d.rounded_rectangle([x0 + 28, y0 + 148, x0 + 28 + 374 * s / mx, y0 + 158], 5, fill=_rgba(P["accent"]))
-            else:
-                d.text((x0 + 28, y0 + 100), "–", font=_font(BOLD, 72), fill=_rgba(track), anchor="lm")
-        if final and index >= bi.CERTIFIED_THRESHOLD:
-            _paste_center(im, _stamp_image(P["accent"]), *STAMP_CENTER)
+        im = draw_scorecard(drink, palette, reveal=[1 if i < frame else 0 for i in range(4)],
+                            gauge=1 if final else 0, show_index=final, stamp=1 if final else None)
         p = out_dir / FRAME_NAMES[frame - 1]
         im.save(p)
         paths.append(p)
@@ -173,16 +197,20 @@ def leaderboard_rows(board, highlight: tuple, top_n: int = 5) -> list:
     return top
 
 
-def render_leaderboard(board, highlight: tuple, out, palette: str = PALETTE) -> Path:
-    """National leaderboard end card with this episode's shop highlighted."""
+def draw_leaderboard(board, highlight: tuple, palette: str = PALETTE, rows_in: float = 1.0) -> Image.Image:
+    """Leaderboard end card image. rows_in 0..1 slides the rows in one after another (motion.py)."""
     P = _pal(palette)
-    out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
+    rows = leaderboard_rows(board, highlight)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     _card(d, P)
     d.text((540, 885), "NATIONAL LEADERBOARD", font=_font(BOLD, 44), fill=_rgba(P["text"]), anchor="mm")
-    for i, row in enumerate(leaderboard_rows(board, highlight)):
-        y0 = 950 + i * 128
+    for i, row in enumerate(rows):
+        k = max(0.0, min(1.0, rows_in * (len(rows) + 1) - i))      # stagger: row i starts after row i-1
+        if k <= 0:
+            continue
+        y0 = 950 + i * 128 + (1 - k) ** 2 * 60
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
         hi = row["highlight"]
         fg, sub = (P["card"], P["card"]) if hi else (P["text"], P["sub"])
         d.rounded_rectangle([95, y0, 985, y0 + 112], 22,
@@ -194,8 +222,18 @@ def render_leaderboard(board, highlight: tuple, out, palette: str = PALETTE) -> 
         d.text((950, y0 + 56), str(int(row["boba_index"])), font=_font(BOLD, 56), fill=_rgba(fg), anchor="rm")
         if bool(row["certified"]):
             _pearl(d, 815, y0 + 56, 14, fg if hi else P["accent"])
+        if k < 1:
+            a = np.array(layer); a[..., 3] = (a[..., 3] * k).astype(np.uint8); layer = Image.fromarray(a)
+        im.alpha_composite(layer)
+        d = ImageDraw.Draw(im)
     d.text((540, 1610), "Where to next?", font=_font(BOLD, 36), fill=_rgba(P["sub"]), anchor="mm")
-    im.save(out)
+    return im
+
+
+def render_leaderboard(board, highlight: tuple, out, palette: str = PALETTE) -> Path:
+    """National leaderboard end card with this episode's shop highlighted."""
+    out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
+    draw_leaderboard(board, highlight, palette).save(out)
     return out
 
 
