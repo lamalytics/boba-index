@@ -110,3 +110,16 @@ def test_render_episode_missing_control_row(tmp_path):
     bi.add_drink(dict(drink(episode_no=4, drink_role="signature")), source="csv", csv_path=log)
     with pytest.raises(ValueError, match="control"):
         render.render_episode(4, source="csv", csv_path=log, out_root=tmp_path)
+
+
+SAFE = (40, 288, 888, 1248)   # left, top, right, bottom: clear of Shorts buttons, title and top bar
+
+
+@pytest.mark.parametrize("which", ["scorecard", "leaderboard"])
+def test_overlay_stays_inside_shorts_safe_zone(which):
+    if which == "scorecard":
+        im = render.draw_scorecard(drink(), stamp=1)
+    else:
+        im = render.draw_leaderboard(board(5), ("Shop 1", "Plano", "TX"))
+    l, t, r, b = im.getchannel("A").getbbox()
+    assert l >= SAFE[0] and t >= SAFE[1] and r <= SAFE[2] and b <= SAFE[3], (l, t, r, b)

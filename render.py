@@ -35,9 +35,20 @@ BOLD, REG = "Poppins-Bold.ttf", "Poppins-Regular.ttf"
 CARD = (60, 800, 1020, 1660)
 CARD_TEXT_WIDTH = 860
 GAUGE = (540, 1150, 250)                  # centre x, centre y, radius
-GAUGE_NUMBER_BOX = (400, 960, 680, 1110)  # where the Index number appears
 STAMP_CENTER, STAMP_SIZE = (900, 790), 120
-STAMP_BOX = (830, 660, 970, 770)          # area only the stamp ever touches (above the card)
+
+# Everything above is drawn on a full-size "design" canvas, then scaled + moved into the Shorts
+# safe zone (clear of the top bar, the like/comment buttons on the right and the title at the bottom).
+PLACE_SCALE, PLACE_OFFSET = 0.8, (2, -198)     # screen = design * scale + offset
+
+
+def _screen_box(box):
+    s, (ox, oy) = PLACE_SCALE, PLACE_OFFSET
+    return tuple(int(v * s + (ox if i % 2 == 0 else oy)) for i, v in enumerate(box))
+
+
+GAUGE_NUMBER_BOX = _screen_box((400, 960, 680, 1110))   # where the Index number appears (screen px)
+STAMP_BOX = _screen_box((830, 660, 970, 770))           # area only the stamp ever touches (screen px)
 LABELS = {"pearls_30": "Pearls", "tea_30": "Tea", "sweetness_20": "Sweetness", "value_20": "Value"}
 FRAME_NAMES = ["01_pearls.png", "02_tea.png", "03_sweetness.png", "04_value.png", "05_index.png"]
 
@@ -93,6 +104,16 @@ def _stamp_image(color, size=STAMP_SIZE, angle=14):
 
 def _paste_center(base, im, cx, cy):
     base.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+
+def _place(design: Image.Image) -> Image.Image:
+    """Scale the full-size design canvas into the safe zone."""
+    s, (ox, oy) = PLACE_SCALE, PLACE_OFFSET
+    small = design.resize((int(W * s), int(H * s)), Image.LANCZOS)
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    top = max(0, -oy)                                   # rows pushed above the frame are cropped
+    out.alpha_composite(small.crop((0, top, small.width, min(small.height, H - oy))), (ox, max(0, oy)))
+    return out
 
 
 def _card(d, P):
@@ -162,7 +183,7 @@ def draw_scorecard(drink: dict, palette: str = PALETTE, reveal=(1, 1, 1, 1), gau
                 st = Image.fromarray(a)
             _STAMP_CACHE[key] = st
         _paste_center(im, _STAMP_CACHE[key], *STAMP_CENTER)
-    return im
+    return _place(im)
 
 
 def render_scorecard(drink: dict, out_dir, palette: str = PALETTE) -> list:
@@ -227,7 +248,7 @@ def draw_leaderboard(board, highlight: tuple, palette: str = PALETTE, rows_in: f
         im.alpha_composite(layer)
         d = ImageDraw.Draw(im)
     d.text((540, 1610), "Where to next?", font=_font(BOLD, 36), fill=_rgba(P["sub"]), anchor="mm")
-    return im
+    return _place(im)
 
 
 def render_leaderboard(board, highlight: tuple, out, palette: str = PALETTE) -> Path:
