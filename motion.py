@@ -113,7 +113,8 @@ def render_motion_episode(episode_no, source="supabase", csv_path=bi.CSV_PATH, o
     df = bi.load_drinks(source=source, csv_path=csv_path)
     rows = df[(df["episode_no"] == episode_no) & (df["drink_role"] == bi.LEADERBOARD_DRINK)]
     if rows.empty:
-        raise ValueError(f"episode {episode_no} has no {bi.LEADERBOARD_DRINK} drink logged")
+        raise ValueError(f"episode {episode_no} has no {bi.LEADERBOARD_DRINK} drink in {source}; "
+                         f"if you logged it offline, run bi.sync_csv_to_supabase() first")
     drink = rows.iloc[-1].to_dict()
     highlight = (drink["shop_name"], drink["city"], drink["state"])
     return list(render_motion(drink, bi.leaderboard(df), highlight, Path(out_root) / f"ep{int(episode_no):03d}",

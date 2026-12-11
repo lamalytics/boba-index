@@ -200,8 +200,7 @@ def render_scorecard(drink: dict, out_dir, palette: str = PALETTE) -> list:
     return paths
 
 
-def _key(shop, city, state):
-    return (" ".join(str(shop).split()).casefold(), " ".join(str(city).split()).casefold(), str(state).strip().upper())
+_key = bi.shop_key      # one definition of "same shop" for the whole kit
 
 
 def leaderboard_rows(board, highlight: tuple, top_n: int = 5) -> list:
@@ -264,7 +263,8 @@ def render_episode(episode_no: int, source: str = "supabase", csv_path=bi.CSV_PA
     df = bi.load_drinks(source=source, csv_path=csv_path)
     rows = df[(df["episode_no"] == episode_no) & (df["drink_role"] == bi.LEADERBOARD_DRINK)]
     if rows.empty:
-        raise ValueError(f"episode {episode_no} has no {bi.LEADERBOARD_DRINK} drink logged")
+        raise ValueError(f"episode {episode_no} has no {bi.LEADERBOARD_DRINK} drink in {source}; "
+                         f"if you logged it offline, run bi.sync_csv_to_supabase() first")
     drink = rows.iloc[-1].to_dict()
     out_dir = Path(out_root) / f"ep{int(episode_no):03d}"
     paths = render_scorecard(drink, out_dir, palette=palette)
