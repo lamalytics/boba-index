@@ -1,0 +1,40 @@
+# Boba Index, Episode [EP_NO]: [SHOP], [CITY] [ST]
+
+**Title:** `Boba Index: [SHOP], [CITY] [ST]. Certified?`
+**Shoot date:** [YYYY-MM-DD] · **Target length:** ~30 s · **Rules:** hands and drink only, no face. Your own voice for the VO and the "Certified!" call.
+
+## Order (same at every shop)
+| Role | Drink | Size (oz) | Price | Sugar | Ice |
+|---|---|---|---|---|---|
+| control | [classic boba milk tea] | [ ] | $[ ] | [50%] | [regular] |
+| signature | [shop signature] | [ ] | $[ ] | [ ] | [ ] |
+
+## Running order
+| Time | On screen | VO |
+|---|---|---|
+| 0-2 s | First sip **in motion**. Hand lifts cup, straw punch or pull. | "Certified or not?" |
+| 2-7 s | Cup on table with the shop in the background (blurred), then the menu or receipt. | "[SHOP] in [CITY]. Classic milk tea and their [SIGNATURE], [PRICE]." |
+| 7-12 s | Close-up of pearls on the straw or a spoon. **Scorecard frame 1 (Pearls).** | "Pearls: [PEARLS]/30. [one line: chew, warmth]" |
+| 12-16 s | Pour or swirl showing the tea colour. **Frame 2 (Tea).** | "Tea: [TEA]/30. [one line]" |
+| 16-19 s | Second sip. **Frame 3 (Sweetness).** | "Sweetness: [SWEET]/20." |
+| 19-22 s | Receipt or price on screen. **Frame 4 (Value).** | "Value: [VALUE]/20. [$/oz] an ounce." |
+| 22-27 s | Hold on the cup. **Frame 5 (Index + stamp if ≥ 90).** | "Boba Index: [INDEX]." If ≥ 90: "**Certified!**" (same delivery every time) |
+| 27-30 s | **Leaderboard end card** (this shop highlighted). | "Number [NATIONAL_RANK] in the country, [METRO_RANK] in [METRO]. Where to next?" |
+
+## Shot list (hands only)
+- [ ] First sip in motion (record 3 takes)
+- [ ] Pearl close-up (straw or spoon)
+- [ ] Tea pour or swirl
+- [ ] Menu or receipt (price visible)
+- [ ] Shop sign or storefront (no people's faces)
+- [ ] Hold shot of the cup, 5 s (for the Index reveal)
+
+## After the shoot
+```python
+import boba_index as bi
+bi.add_drink({...control row...})
+bi.add_drink({...signature row...})
+```
+Then run `render.py` for the scorecard frames and the end card (see README).
+
+**Verdict line (one sentence, deadpan):** [ ]
