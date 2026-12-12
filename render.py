@@ -131,13 +131,20 @@ def _num(x):
     return None if x is None or pd.isna(x) else float(x)
 
 
+def per_oz_text(per):
+    """0.433 -> "43¢/oz"; 1.2 -> "$1.20/oz"; missing -> None. One format for the card and the leaderboard."""
+    per = _num(per)
+    if per is None:
+        return None
+    return f"{round(per * 100)}¢/oz" if per < 0.995 else f"${per:.2f}/oz"
+
+
 def price_label(drink: dict):
     """("43¢/oz", "$8.65 w/ tax · 20 oz") for the Value tile, or None if price or size is missing."""
     price, size = _num(drink.get("price_usd")), _num(drink.get("size_oz"))
     if price is None or not size:
         return None
-    per = price / size
-    per_oz = f"{round(per * 100)}¢/oz" if per < 0.995 else f"${per:.2f}/oz"
+    per_oz = per_oz_text(price / size)
     size_txt = f"{size:g}" if size == int(size) else f"{size:.1f}"
     return per_oz, f"${price:.2f} {PRICE_NOTE} · {size_txt} oz"
 
@@ -257,6 +264,11 @@ def leaderboard_rows(board, highlight: tuple, top_n: int = 5) -> list:
     return top
 
 
+BOARD_NAME_W = 390          # design px for the shop name (x 250..640)
+BOARD_PER_OZ_X = 790        # right edge of the ¢/oz column
+BOARD_PEARL_X = 828         # Certified pearl, between ¢/oz and the Index
+
+
 def draw_leaderboard(board, highlight: tuple, palette: str = PALETTE, rows_in: float = 1.0) -> Image.Image:
     """Leaderboard end card image. rows_in 0..1 slides the rows in one after another (motion.py)."""
     P = _pal(palette)
@@ -276,12 +288,15 @@ def draw_leaderboard(board, highlight: tuple, palette: str = PALETTE, rows_in: f
         d.rounded_rectangle([95, y0, 985, y0 + 112], 22,
                             fill=_rgba(P["accent"] if hi else _mix(P["card"], P["text"], .07)))
         d.text((130, y0 + 56), f"#{int(row['national_rank'])}", font=_font(BOLD, 44), fill=_rgba(fg), anchor="lm")
-        d.text((250, y0 + 38), row["shop_name"], font=fit_font(row["shop_name"], 520, 38), fill=_rgba(fg), anchor="lm")
+        d.text((250, y0 + 38), row["shop_name"], font=fit_font(row["shop_name"], BOARD_NAME_W, 38), fill=_rgba(fg), anchor="lm")
         d.text((250, y0 + 82), f"{row['city']}, {row['state']} · #{int(row['metro_rank'])} in {row['metro']}",
                font=_font(REG, 26), fill=_rgba(sub), anchor="lm")
         d.text((950, y0 + 56), str(int(row["boba_index"])), font=_font(BOLD, 56), fill=_rgba(fg), anchor="rm")
+        per_oz = per_oz_text(row.get("price_per_oz"))
+        if per_oz:
+            d.text((BOARD_PER_OZ_X, y0 + 56), per_oz, font=_font(BOLD, 30), fill=_rgba(fg if hi else P["sub"]), anchor="rm")
         if bool(row["certified"]):
-            _pearl(d, 815, y0 + 56, 14, fg if hi else P["accent"])
+            _pearl(d, BOARD_PEARL_X, y0 + 56, 14, fg if hi else P["accent"])
         if k < 1:
             a = np.array(layer); a[..., 3] = (a[..., 3] * k).astype(np.uint8); layer = Image.fromarray(a)
         im.alpha_composite(layer)

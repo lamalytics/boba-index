@@ -47,7 +47,7 @@ COLUMNS = ["episode_no", "shoot_date", "post_date", "state", "metro", "city", "s
 TEXT_COLUMNS = ["state", "metro", "city", "shop_name", "drink_role", "drink_name", "sugar_level",
                 "ice_level", "verdict_line", "video_title", "yt_url", "notes"]
 BOARD_COLUMNS = ["national_rank", "metro_rank", "shop_name", "city", "state", "metro",
-                 "boba_index", "certified", "episode_no", "shoot_date"]
+                 "boba_index", "certified", "price_per_oz", "episode_no", "shoot_date"]
 _FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
 
 

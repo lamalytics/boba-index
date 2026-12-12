@@ -9,7 +9,8 @@ Boba Index = pearls /30 + tea /30 + sweetness /20 + value /20. A score of 90+ ge
 | `boba_index.py` | Validate a drink, save it, rank every shop (national + metro) |
 | `render.py` | Speed Gauge scorecard frames + leaderboard end card (transparent PNGs). `PALETTE` setting: caramel (default, matches the channel art), brown_sugar, matcha, taro, thai_tea, milk_ink |
 | `motion.py` | 30 s animated overlay timed to the script (31.5 s on Episode 1, with the rules card): mission tagline, stop chip, scorecard, leaderboard. `overlay_alpha.mov` + `overlay_greenscreen.mp4` |
-| `brand/` | Channel art (logo options, banner, watermark) from `brand/make_brand.py`, plus `channel-identity.md`: description, keywords, category, upload templates |
+| `brand/` | Channel art (logo options, banner, watermark) from `brand/make_brand.py`, plus `channel-identity.md`: description, keywords, category |
+| `post_copy.py` | Post copy for each Short (YouTube title options, description, tags, TikTok/Reels caption, pinned comment) built from the database row, plus a checker. Rules: `templates/post_copy.md`; output: `posts/` |
 | `thumbnail.py` | Cover image from a still: "CERTIFIED?" tease, never shows the score |
 | `docs/recording-guide.md` | A+B rig shoot plan, framing rule, voiceover setup |
 | `templates/episode_script.md` | 30-second running order, VO lines, shot list |

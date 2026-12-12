@@ -1,5 +1,8 @@
 """Price chip: cost per ounce and the price paid (with tax), inside the Value tile."""
+from pathlib import Path
+
 import numpy as np
+import pandas as pd
 import pytest
 
 import boba_index as bi
@@ -56,3 +59,44 @@ def test_chip_does_not_touch_the_label_or_the_biggest_score():
     assert render.fit_font(detail, render.PRICE_DETAIL_W, 24, render.REG).getlength(detail) <= render.PRICE_DETAIL_W
     score_right = 28 + render._font(render.BOLD, 72).getlength("20") + 12 + render._font(render.REG, 32).getlength("/20")
     assert score_right + 16 < 402 - render._font(render.BOLD, render.PRICE_PER_OZ_SIZE).getlength(per_oz)
+
+
+# ---- leaderboard ¢/oz column ----
+def test_leaderboard_carries_price_per_oz():
+    df = pd.DataFrame([drink(), drink(shop_name="Other Tea", size_oz=24, price_usd=6.50, tea_30=20)])
+    board = bi.leaderboard(df)
+    assert "price_per_oz" in bi.BOARD_COLUMNS
+    assert dict(zip(board["shop_name"], board["price_per_oz"])) == {"ChaHalo": 0.433, "Other Tea": 0.271}
+
+
+@pytest.mark.parametrize("per,text", [(0.433, "43¢/oz"), (0.271, "27¢/oz"), (1.2, "$1.20/oz"), (0.996, "$1.00/oz"),
+                                      (None, None), (float("nan"), None)])
+def test_per_oz_text(per, text):
+    assert render.per_oz_text(per) == text
+
+
+def _board(per):
+    row = {c: None for c in bi.BOARD_COLUMNS}
+    row.update(national_rank=1, metro_rank=1, shop_name="ChaHalo", city="Plano", state="TX", metro="DFW",
+               boba_index=79, certified=False, price_per_oz=per, episode_no=1, shoot_date="2026-12-12")
+    return pd.DataFrame([row], columns=bi.BOARD_COLUMNS)
+
+
+def test_leaderboard_row_shows_per_oz_only_when_known():
+    hl = ("ChaHalo", "Plano", "TX")
+    x0, y0, x1, y1 = render._screen_box((render.BOARD_PER_OZ_X - 140, 950, render.BOARD_PER_OZ_X, 950 + 112))
+    crop = lambda per: np.array(render.draw_leaderboard(_board(per), hl))[y0:y1, x0:x1].astype(int)
+    assert (crop(0.433) != crop(None)).sum() > 300
+
+
+def test_leaderboard_name_column_stops_before_per_oz():
+    widest = render._font(render.BOLD, 30).getlength("$9.99/oz")
+    assert 250 + render.BOARD_NAME_W + 16 < render.BOARD_PER_OZ_X - widest
+
+
+def test_supabase_leaderboard_view_has_every_board_column():
+    sql = (Path(__file__).parents[1] / "supabase/migrations/003_leaderboard_price.sql").read_text()
+    view = sql[sql.index("create view public.leaderboard"):]
+    for col in bi.BOARD_COLUMNS:
+        assert col in view, col
+    assert "security_invoker" in view

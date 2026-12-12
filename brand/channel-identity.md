@@ -57,36 +57,6 @@ boba, bubble tea, boba review, bubble tea review, milk tea, boba ranking, best b
 ```
 
 ## Per-episode upload kit
-**Title:** `Boba Index: <Shop>, <City> <ST>. Certified?`
+Moved so there's one version: the rules are in `templates/post_copy.md`, and `post_copy.py` fills them in from the database row (title options, description, tags, TikTok/Reels caption, pinned comment) and checks them.
 
-**Description:**
-```
-<Shop> in <City>, <ST>: <drink>, $<price> (<size> oz).
-Pearls <p>/30 · Tea <t>/30 · Sweetness <s>/20 · Value <v>/20
-Boba Index: <index>/100, <Certified / not Certified>
-
-I'm ranking every boba shop in America. Where should I go next?
-#boba #bubbletea #bobaindex #<city>boba
-```
-
-**Tags** (the Tags box under "Show more", max 500 characters):
-`boba, bubble tea, boba review, <shop>, <shop> boba, <city> boba, <metro> boba, milk tea, best boba, boba index, boba ranking`
-
-**Hashtags:** 3–5 in the description; the first three show above the title. Use `#boba #bubbletea #bobaindex`, plus the city.
-
-**Pinned comment:** `Where should I go next? Drop a shop + city 👇`
-
-### Episode 1, filled in (ChaHalo)
-```
-Boba Index: ChaHalo, Plano TX. Certified?
-```
-```
-ChaHalo in Plano, TX: Osmanthus Oolong Milk Tea, $8.65 (20 oz).
-Pearls 22/30 · Tea 27/30 · Sweetness 17/20 · Value 13/20
-Boba Index: 79/100, not Certified
-Worth the drive? Not really. In the area? Why not.
-
-I'm ranking every boba shop in America. Where should I go next?
-#boba #bubbletea #bobaindex #planoboba
-```
-Tags: `boba, bubble tea, boba review, chahalo, chahalo boba, plano boba, dfw boba, dallas boba, osmanthus oolong milk tea, milk tea, best boba, boba index, boba ranking`
+- Episode 1 (ChaHalo): `posts/ep001-chahalo-post-copy.md`
