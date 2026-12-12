@@ -8,7 +8,7 @@ Boba Index = pearls /30 + tea /30 + sweetness /20 + value /20. A score of 90+ ge
 |---|---|
 | `boba_index.py` | Validate a drink, save it, rank every shop (national + metro) |
 | `render.py` | Speed Gauge scorecard frames + leaderboard end card (transparent PNGs). `PALETTE` setting: brown_sugar, matcha, taro, thai_tea, milk_ink |
-| `motion.py` | 30 s animated overlay timed to the script: `overlay_alpha.mov` + `overlay_greenscreen.mp4` |
+| `motion.py` | 30 s animated overlay timed to the script (31.5 s on Episode 1, with the rules card): mission tagline, stop chip, scorecard, leaderboard. `overlay_alpha.mov` + `overlay_greenscreen.mp4` |
 | `thumbnail.py` | Cover image from a still: "CERTIFIED?" tease, never shows the score |
 | `docs/recording-guide.md` | A+B rig shoot plan, framing rule, voiceover setup |
 | `templates/episode_script.md` | 30-second running order, VO lines, shot list |
@@ -41,8 +41,9 @@ board.head(10)
 ## Make the overlays for an episode
 ```python
 import render, motion, thumbnail
-render.render_episode(1)          # overlays/ep001/01_pearls.png ... 06_leaderboard.png
+render.render_episode(1)          # overlays/ep001/00a_tagline.png, 00b_stop.png, 00c_rules.png (Ep 1 only), 01_pearls.png ... 06_leaderboard.png
 motion.render_motion_episode(1)   # overlays/ep001/overlay_alpha.mov + overlay_greenscreen.mp4
+                                  # rules=True/False overrides the Ep-1-only "how it's scored" card
 # thumbnail: export a still from your hold shot first
 thumbnail.render_thumbnail("still.jpg", drink_row_dict, "overlays/ep001/thumbnail.jpg")
 ```

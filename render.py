@@ -257,9 +257,109 @@ def render_leaderboard(board, highlight: tuple, out, palette: str = PALETTE) -> 
     return out
 
 
+# ---- intro: mission tagline (every episode), stop chip, rules card (Episode 1) ----
+TAGLINE_LINES = ("RANKING EVERY", "BOBA SHOP IN AMERICA")
+SAFE_CX = 464                       # centre of the safe zone (x 40..888), clear of the right-side buttons
+RULE_ROWS = [("PEARLS", "pearls_30"), ("TEA", "tea_30"), ("SWEETNESS", "sweetness_20"), ("VALUE", "value_20")]
+INK = (20, 12, 8, 255)
+
+
+def _ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def _chip(d, text, cy, size, P):
+    f = _font(BOLD, size)
+    w = f.getlength(text) + 64
+    d.rounded_rectangle([SAFE_CX - w / 2, cy - 32, SAFE_CX + w / 2, cy + 32], 32, fill=_rgba(P["accent"]))
+    d.text((SAFE_CX, cy), text, font=f, fill=_rgba(P["card"]), anchor="mm")
+
+
+def stop_label(episode_no: int, city: str, state: str) -> str:
+    where = f"{city}, {state}".upper()
+    return f"FIRST STOP · {where}" if int(episode_no) == 1 else f"STOP #{int(episode_no)} · {where}"
+
+
+def draw_tagline(episode_no: int, palette: str = PALETTE) -> Image.Image:
+    """Mission line over the hook (0-2 s) of every episode."""
+    P = _pal(palette)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    _chip(d, f"BOBA INDEX #{int(episode_no):03d}", 335, 30, P)
+    for y, line in zip((430, 515), TAGLINE_LINES):
+        d.text((SAFE_CX, y), line, font=fit_font(line, 800, 78), fill=(255, 255, 255, 255), anchor="mm",
+               stroke_width=6, stroke_fill=INK)
+    return im
+
+
+def draw_stop_chip(episode_no: int, city: str, state: str, palette: str = PALETTE) -> Image.Image:
+    """'FIRST STOP · PLANO, TX' over the storefront shot."""
+    P = _pal(palette)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    label = stop_label(episode_no, city, state)
+    f = fit_font(label, 760, 32)
+    _chip(d, label, 395, f.size, P)
+    return im
+
+
+def draw_rules_card(t: float = None, palette: str = PALETTE) -> Image.Image:
+    """How the 100 points split, and the Certified line. t = seconds into the 4 s build; None = complete."""
+    P = _pal(palette)
+    t = 99.0 if t is None else t
+    track = _mix(P["card"], P["text"], .18)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(CARD, 40, fill=_rgba(P["card"], 240))
+    d.rounded_rectangle([330, 770, 750, 830], 30, fill=_rgba(P["accent"]))
+    d.text((540, 800), "HOW IT'S SCORED", font=_font(BOLD, 34), fill=_rgba(P["card"]), anchor="mm")
+    top = max(bi.PARTS.values())
+    for i, (label, col) in enumerate(RULE_ROWS):
+        mx, k, y = bi.PARTS[col], _ease((t - 0.35 - i * 0.4) / 0.35), 900 + i * 130
+        d.text((110, y + 25), label, font=_font(BOLD, 34), fill=_rgba(P["sub"] if k else track), anchor="lm")
+        d.rounded_rectangle([110, y + 62, 760, y + 82], 10, fill=_rgba(track))
+        if k:
+            d.rounded_rectangle([110, y + 62, 110 + 650 * mx / top * k, y + 82], 10, fill=_rgba(P["accent"]))
+            d.text((910, y + 50), str(round(mx * k)), font=_font(BOLD, 64), fill=_rgba(P["text"]), anchor="rm")
+    k = _ease((t - 2.1) / 0.35)
+    if k:
+        d.line([(110, 1430), (970, 1430)], fill=_rgba(track), width=4)
+        d.text((110, 1500), f"= {sum(bi.PARTS.values())}", font=_font(BOLD, 64),
+               fill=_rgba(P["text"], int(255 * k)), anchor="lm")
+        d.text((110, 1580), f"{bi.CERTIFIED_THRESHOLD}+ gets Certified", font=_font(REG, 40),
+               fill=_rgba(P["sub"], int(255 * k)), anchor="lm")
+    s = (t - 2.6) / 0.25
+    if s >= 0:
+        scale = 1.0 if s >= 1 else 1.8 - 0.8 * _ease(s)
+        st = _stamp_image(P["accent"], size=95)
+        if scale != 1:
+            st = st.resize((int(st.width * scale), int(st.height * scale)), Image.BICUBIC)
+            a = np.array(st); a[..., 3] = (a[..., 3] * min(1.0, 1 / scale ** 2)).astype(np.uint8)
+            st = Image.fromarray(a)
+        _paste_center(im, st, 820, 1520)
+    return _place(im)
+
+
+def render_intro(drink: dict, out_dir, rules: bool, palette: str = PALETTE) -> list:
+    """Static intro frames: 00a_tagline, 00b_stop, and 00c_rules when rules is True."""
+    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    ep = int(drink["episode_no"])
+    frames = [("00a_tagline.png", draw_tagline(ep, palette)),
+              ("00b_stop.png", draw_stop_chip(ep, drink["city"], drink["state"], palette))]
+    if rules:
+        frames.append(("00c_rules.png", draw_rules_card(None, palette)))
+    paths = []
+    for name, im in frames:
+        im.save(out_dir / name)
+        paths.append(out_dir / name)
+    return paths
+
+
 def render_episode(episode_no: int, source: str = "supabase", csv_path=bi.CSV_PATH,
-                   out_root=OUT_ROOT, palette: str = PALETTE) -> list:
-    """Scorecard frames (control drink) + leaderboard end card into out_root/epNNN/."""
+                   out_root=OUT_ROOT, palette: str = PALETTE, rules: bool = None) -> list:
+    """Intro frames + scorecard frames (control drink) + leaderboard end card into out_root/epNNN/.
+    rules: show the 'how it's scored' card; default only on Episode 1."""
     df = bi.load_drinks(source=source, csv_path=csv_path)
     rows = df[(df["episode_no"] == episode_no) & (df["drink_role"] == bi.LEADERBOARD_DRINK)]
     if rows.empty:
@@ -267,7 +367,9 @@ def render_episode(episode_no: int, source: str = "supabase", csv_path=bi.CSV_PA
                          f"if you logged it offline, run bi.sync_csv_to_supabase() first")
     drink = rows.iloc[-1].to_dict()
     out_dir = Path(out_root) / f"ep{int(episode_no):03d}"
-    paths = render_scorecard(drink, out_dir, palette=palette)
+    rules = int(episode_no) == 1 if rules is None else rules
+    paths = render_intro(drink, out_dir, rules, palette)
+    paths += render_scorecard(drink, out_dir, palette=palette)
     highlight = (drink["shop_name"], drink["city"], drink["state"])
     paths.append(render_leaderboard(bi.leaderboard(df), highlight, out_dir / "06_leaderboard.png", palette=palette))
     return paths

@@ -100,9 +100,9 @@ def test_render_episode_from_csv(tmp_path):
                  source="csv", csv_path=log)
     out = render.render_episode(3, source="csv", csv_path=log, out_root=tmp_path / "overlays")
     names = sorted(p.name for p in (tmp_path / "overlays" / "ep003").iterdir())
-    assert names == ["01_pearls.png", "02_tea.png", "03_sweetness.png", "04_value.png",
-                     "05_index.png", "06_leaderboard.png"]
-    assert len(out) == 6
+    assert names == ["00a_tagline.png", "00b_stop.png", "01_pearls.png", "02_tea.png", "03_sweetness.png",
+                     "04_value.png", "05_index.png", "06_leaderboard.png"]          # no rules card after Ep 1
+    assert len(out) == 8
 
 
 def test_render_episode_missing_control_row(tmp_path):

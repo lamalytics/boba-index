@@ -12,8 +12,10 @@
 ## Running order
 | Time | On screen | VO |
 |---|---|---|
-| 0-2 s | First sip **in motion**. Hand lifts cup, straw punch or pull. | "Certified or not?" |
-| 2-7 s | Cup on table with the shop in the background (blurred), then the menu or receipt. | "[SHOP] in [CITY]. Classic milk tea and their [SIGNATURE], [PRICE]." |
+| 0-2 s | First sip **in motion**. Hand lifts cup, straw punch or pull. Overlay: "BOBA INDEX #[EP_NO] / RANKING EVERY BOBA SHOP IN AMERICA". | "I'm ranking every boba shop in America. Is this one Certified?" |
+| 2-4.5 s | Storefront, sign only. Overlay: "STOP #[EP_NO] · [CITY], [ST]" ("FIRST STOP" on Ep 1). | "[SHOP], [CITY]." |
+| *Ep 1 only* 4.5-8.5 s | Cup on the table. Overlay: **rules card**. Everything below starts 1.5 s later. | "Pearls and tea out of 30, sweetness and value out of 20. Ninety or above gets Certified." |
+| 4.5-7 s | Cup on table with the shop in the background (blurred), then the menu or receipt. | "Classic milk tea and their [SIGNATURE], [PRICE]." |
 | 7-12 s | Close-up of pearls on the straw or a spoon. **Scorecard frame 1 (Pearls).** | "Pearls: [PEARLS]/30. [one line: chew, warmth]" |
 | 12-16 s | Pour or swirl showing the tea colour. **Frame 2 (Tea).** | "Tea: [TEA]/30. [one line]" |
 | 16-19 s | Second sip. **Frame 3 (Sweetness).** | "Sweetness: [SWEET]/20." |
