@@ -29,7 +29,7 @@ Mark: the **speed gauge with a boba pearl as the pivot**, which also opens the s
 ## Files (`brand/`, regenerate with `python brand/make_brand.py`)
 | File | Where it goes |
 |---|---|
-| `logo_a_gauge.png` (recommended), `logo_b_stamp.png`, `logo_c_monogram.png` | Studio → Customization → Branding → **Picture** (800×800; shown as a 98 px circle). Compare them in `logo_options.jpg`. |
+| **`logo.png`** (the gauge, chosen) | Studio → Customization → Branding → **Picture** (800×800; shown as a 98 px circle). The unused options stay in `logo_b_stamp.png`, `logo_c_monogram.png`. |
 | `banner.png` | Branding → **Banner image** (2560×1440; text kept inside the 1546×423 area every device shows) |
 | `watermark.png` | Branding → **Video watermark** (150×150, transparent) |
 

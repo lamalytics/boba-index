@@ -5,6 +5,7 @@
 Files (YouTube specs):
   logo_a_gauge.png, logo_b_stamp.png, logo_c_monogram.png   800x800 profile picture options (shown as a 98 px circle)
   logo_options.jpg                                          the three side by side, as circles
+  logo.png                                                  the chosen profile picture (CHOSEN_LOGO)
   banner.png                                                2560x1440; text kept inside the 1546x423 centre safe area
   watermark.png                                             150x150 transparent, for Studio > Customization > Branding
 """
@@ -26,6 +27,7 @@ PEARL = (28, 17, 10)
 TAGLINE = "Ranking every boba shop in America"
 RUBRIC = "Pearls 30 · Tea 30 · Sweetness 20 · Value 20 · 90+ gets Certified"
 BANNER, BANNER_SAFE = (2560, 1440), (1546, 423)
+CHOSEN_LOGO = "logo_a_gauge.png"          # picked 2026-12-12
 
 
 def _pearl(d, cx, cy, r, base=PEARL):
@@ -138,6 +140,7 @@ def make_all(out=OUT):
     for (name, im), fname in zip(logos, ["logo_a_gauge.png", "logo_b_stamp.png", "logo_c_monogram.png"]):
         im.convert("RGB").save(out / fname); paths.append(out / fname)
     circle_preview(logos).save(out / "logo_options.jpg", quality=92); paths.append(out / "logo_options.jpg")
+    Image.open(out / CHOSEN_LOGO).save(out / "logo.png"); paths.append(out / "logo.png")
     banner().convert("RGB").save(out / "banner.png"); paths.append(out / "banner.png")
     watermark().save(out / "watermark.png"); paths.append(out / "watermark.png")
     return paths

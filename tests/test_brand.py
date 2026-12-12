@@ -13,6 +13,7 @@ def test_make_all_writes_youtube_sizes(tmp_path):
     names = {p.name: p for p in mb.make_all(tmp_path)}
     for logo in ["logo_a_gauge.png", "logo_b_stamp.png", "logo_c_monogram.png"]:
         assert Image.open(names[logo]).size == (800, 800)
+    assert Image.open(names["logo.png"]).tobytes() == Image.open(names["logo_a_gauge.png"]).tobytes()   # gauge chosen
     assert Image.open(names["banner.png"]).size == (2560, 1440)
     wm = Image.open(names["watermark.png"])
     assert wm.size == (150, 150) and wm.mode == "RGBA"
