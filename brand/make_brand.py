@@ -21,7 +21,7 @@ import render as R  # noqa: E402
 
 OUT = Path(__file__).resolve().parent
 SS = 4                                    # draw 4x larger, then shrink: smooth edges
-P = R._pal(R.PALETTE)
+P = R._pal("brown_sugar")               # base colours for the brown_sugar theme and logo options B/C
 CARD, TEXT, SUB, ACC = P["card"], P["text"], P["sub"], P["accent"]
 PEARL = (28, 17, 10)
 TAGLINE = "Ranking every boba shop in America"
@@ -30,7 +30,7 @@ BANNER, BANNER_SAFE = (2560, 1440), (1546, 423)
 CHOSEN_LOGO = "logo_a_gauge.png"          # picked 2026-12-12
 THEME = "caramel"                         # picked 2026-12-12 (brown_sugar | caramel | milk_tea)
 
-# bg -> bg2 is a top-to-bottom gradient. The video overlays keep the dark brown_sugar cards either way.
+# bg -> bg2 is a top-to-bottom gradient. Video overlays use render.PALETTE (caramel by default).
 THEMES = {
     "brown_sugar": dict(bg=CARD, bg2=CARD, text=TEXT, sub=SUB, sweep=ACC, tagline=ACC,
                         track=R._mix(CARD, TEXT, .2), scatter=R._mix(CARD, PEARL, .55)),

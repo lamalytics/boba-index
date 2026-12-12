@@ -123,3 +123,7 @@ def test_overlay_stays_inside_shorts_safe_zone(which):
         im = render.draw_leaderboard(board(5), ("Shop 1", "Plano", "TX"))
     l, t, r, b = im.getchannel("A").getbbox()
     assert l >= SAFE[0] and t >= SAFE[1] and r <= SAFE[2] and b <= SAFE[3], (l, t, r, b)
+
+
+def test_caramel_is_the_house_palette():
+    assert render.PALETTE == "caramel"

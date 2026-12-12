@@ -47,8 +47,8 @@ def test_caramel_thumbnail_washes_bottom_in_caramel_not_black(tmp_path):
     car = Image.open(thumbnail.render_thumbnail(p, drink(), tmp_path / "c.jpg", palette="caramel")).convert("RGB")
     r, g, b = car.getpixel((20, 1880))
     assert r > 120 and r > g > b                          # warm caramel, like the channel banner
-    dark = Image.open(thumbnail.render_thumbnail(p, drink(), tmp_path / "d.jpg")).convert("RGB")
-    assert sum(dark.getpixel((20, 1880))) < 150           # default palette still darkens to near-black
+    dark = Image.open(thumbnail.render_thumbnail(p, drink(), tmp_path / "d.jpg", palette="brown_sugar")).convert("RGB")
+    assert sum(dark.getpixel((20, 1880))) < 150           # brown_sugar still darkens to near-black
 
 
 def test_caramel_gauge_stays_visible_on_light_cups(tmp_path):

@@ -18,7 +18,7 @@ Everything here is ready to paste into YouTube Studio. Nothing gets posted or sc
 | Role | Colour | Hex |
 |---|---|---|
 | Channel art background | caramel gradient | `#D69250` → `#A8622E` |
-| Overlay cards (in videos) | dark brown sugar | `#3B2A1E` |
+| Overlay cards and thumbnails | caramel | `#B06832` card, `#FFF7E9` cream text and accents |
 | Text | milk cream | `#F4E6D0` |
 | Secondary text | oat | `#C8AF91` |
 | Accent (gauge, chips) | caramel | `#D9A066` |
@@ -84,6 +84,7 @@ Boba Index: ChaHalo, Plano TX. Certified?
 ChaHalo in Plano, TX: Osmanthus Oolong Milk Tea, $8.65 (20 oz).
 Pearls 22/30 · Tea 27/30 · Sweetness 17/20 · Value 13/20
 Boba Index: 79/100, not Certified
+Worth the drive? Not really. In the area? Why not.
 
 I'm ranking every boba shop in America. Where should I go next?
 #boba #bubbletea #bobaindex #planoboba

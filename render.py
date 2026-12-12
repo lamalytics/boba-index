@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 import boba_index as bi
 
 # ---- settings -------------------------------------------------------------
-PALETTE = "brown_sugar"     # brown_sugar | matcha | taro | thai_tea | milk_ink | caramel
+PALETTE = "caramel"         # house look, matches the channel art. Others: brown_sugar, matcha, taro, thai_tea, milk_ink
 OUT_ROOT = Path(__file__).parent / "overlays"
 
 PALETTES = {
