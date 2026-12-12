@@ -28,6 +28,17 @@ TAGLINE = "Ranking every boba shop in America"
 RUBRIC = "Pearls 30 · Tea 30 · Sweetness 20 · Value 20 · 90+ gets Certified"
 BANNER, BANNER_SAFE = (2560, 1440), (1546, 423)
 CHOSEN_LOGO = "logo_a_gauge.png"          # picked 2026-12-12
+THEME = "brown_sugar"                     # brown_sugar | caramel | milk_tea  (see theme_options.jpg)
+
+# bg -> bg2 is a top-to-bottom gradient. The video overlays keep the dark brown_sugar cards either way.
+THEMES = {
+    "brown_sugar": dict(bg=CARD, bg2=CARD, text=TEXT, sub=SUB, sweep=ACC, tagline=ACC,
+                        track=R._mix(CARD, TEXT, .2), scatter=R._mix(CARD, PEARL, .55)),
+    "caramel":     dict(bg=(214, 146, 80), bg2=(168, 98, 46), text=(255, 247, 233), sub=(255, 228, 192),
+                        sweep=(255, 247, 233), tagline=(59, 34, 18), track=(150, 88, 42), scatter=(48, 28, 15)),
+    "milk_tea":    dict(bg=(250, 239, 221), bg2=(236, 210, 170), text=(59, 42, 30), sub=(120, 88, 60),
+                        sweep=(205, 122, 52), tagline=(196, 112, 44), track=(226, 200, 162), scatter=PEARL),
+}
 
 
 def _pearl(d, cx, cy, r, base=PEARL):
@@ -36,34 +47,55 @@ def _pearl(d, cx, cy, r, base=PEARL):
     d.ellipse([cx - r * .55, cy - r * .62, cx - r * .05, cy - r * .2], fill=R._rgba(hl, 210))
 
 
-def _gauge(d, cx, cy, r, width, value=0.92, ticks=True):
-    """Half-circle gauge, accent sweep to `value`, cream needle, boba pearl as the pivot."""
+def _theme(theme):
+    if theme not in THEMES:
+        raise ValueError(f"theme must be one of {list(THEMES)}, got {theme!r}")
+    return THEMES[theme]
+
+
+def _fill_bg(im, T):
+    """Vertical gradient bg -> bg2 (flat when they match)."""
+    import numpy as np
+    w, h = im.size
+    k = np.linspace(0, 1, h)[:, None, None]
+    rows = (np.array(T["bg"]) * (1 - k) + np.array(T["bg2"]) * k).astype(np.uint8)
+    im.paste(Image.fromarray(np.repeat(rows, w, axis=1), "RGB").convert("RGBA"))
+
+
+def _gauge(d, cx, cy, r, width, T, value=0.92, ticks=True):
+    """Half-circle gauge, sweep to `value`, needle, boba pearl as the pivot."""
     box = [cx - r, cy - r, cx + r, cy + r]
-    d.arc(box, 180, 360, fill=R._rgba(R._mix(CARD, TEXT, .2)), width=width)
-    d.arc(box, 180, 180 + 180 * value, fill=R._rgba(ACC), width=width)
+    d.arc(box, 180, 360, fill=R._rgba(T["track"]), width=width)
+    d.arc(box, 180, 180 + 180 * value, fill=R._rgba(T["sweep"]), width=width)
     if ticks:
         for i in range(11):
             a = math.radians(180 + 18 * i)
             r1, r2 = r - width * 1.25, r - width * (1.6 if i % 5 else 1.95)
             d.line([(cx + r1 * math.cos(a), cy + r1 * math.sin(a)), (cx + r2 * math.cos(a), cy + r2 * math.sin(a))],
-                   fill=R._rgba(SUB), width=max(2, width // 6))
+                   fill=R._rgba(T["sub"]), width=max(2, width // 6))
     a = math.radians(180 + 180 * value)
-    d.line([(cx, cy), (cx + r * .78 * math.cos(a), cy + r * .78 * math.sin(a))], fill=R._rgba(TEXT), width=width // 2)
+    d.line([(cx, cy), (cx + r * .78 * math.cos(a), cy + r * .78 * math.sin(a))], fill=R._rgba(T["text"]),
+           width=width // 2)
     _pearl(d, cx, cy, width * .95)
 
 
-def _circle_canvas(size, bg):
+def _circle_canvas(size, T):
+    full = Image.new("RGBA", (size, size))
+    _fill_bg(full, T)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, size - 1, size - 1], fill=255)
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ImageDraw.Draw(im).ellipse([0, 0, size - 1, size - 1], fill=R._rgba(bg))
+    im.paste(full, (0, 0), mask)
     return im
 
 
-def logo_gauge(size=800):
-    S = size * SS
-    im = Image.new("RGBA", (S, S), R._rgba(CARD))
+def logo_gauge(size=800, theme=THEME):
+    T, S = _theme(theme), size * SS
+    im = Image.new("RGBA", (S, S))
+    _fill_bg(im, T)
     d = ImageDraw.Draw(im)
-    _gauge(d, S / 2, S * .60, S * .33, int(S * .075))
-    d.text((S / 2, S * .80), "BOBA INDEX", font=R._font(R.BOLD, int(S * .085)), fill=R._rgba(TEXT), anchor="mm")
+    _gauge(d, S / 2, S * .60, S * .33, int(S * .075), T)
+    d.text((S / 2, S * .80), "BOBA INDEX", font=R._font(R.BOLD, int(S * .085)), fill=R._rgba(T["text"]), anchor="mm")
     return im.resize((size, size), Image.LANCZOS)
 
 
@@ -100,10 +132,11 @@ def circle_preview(logos, pad=40, size=360):
     return sheet
 
 
-def banner():
-    W, H = BANNER
+def banner(theme=THEME):
+    T, (W, H) = _theme(theme), BANNER
     S = SS // 2                                    # 2x is plenty at this size
-    im = Image.new("RGBA", (W * S, H * S), R._rgba(CARD))
+    im = Image.new("RGBA", (W * S, H * S))
+    _fill_bg(im, T)
     d = ImageDraw.Draw(im)
     # quiet pearl scatter outside the safe area
     import random
@@ -114,22 +147,43 @@ def banner():
         x, y = rnd.uniform(0, W * S), rnd.uniform(0, H * S)
         if sx0 - 60 * S < x < sx1 + 60 * S and sy0 - 60 * S < y < sy1 + 60 * S:
             continue
-        _pearl(d, x, y, rnd.uniform(14, 34) * S, R._mix(CARD, PEARL, .55))
+        _pearl(d, x, y, rnd.uniform(14, 34) * S, T["scatter"])
     # safe-area content: gauge mark | wordmark, tagline, rubric
     cy = H * S / 2
-    _gauge(d, sx0 + 230 * S, cy + 70 * S, 175 * S, int(38 * S))
+    _gauge(d, sx0 + 230 * S, cy + 70 * S, 175 * S, int(38 * S), T)
     tx = sx0 + 470 * S
-    d.text((tx, cy - 70 * S), "BOBA INDEX", font=R._font(R.BOLD, 150 * S), fill=R._rgba(TEXT), anchor="lm")
-    d.text((tx, cy + 55 * S), TAGLINE, font=R.fit_font(TAGLINE, 1040 * S, 62 * S, R.REG), fill=R._rgba(ACC), anchor="lm")
-    d.text((tx, cy + 135 * S), RUBRIC, font=R.fit_font(RUBRIC, 1040 * S, 34 * S, R.REG), fill=R._rgba(SUB), anchor="lm")
+    d.text((tx, cy - 70 * S), "BOBA INDEX", font=R._font(R.BOLD, 150 * S), fill=R._rgba(T["text"]), anchor="lm")
+    d.text((tx, cy + 55 * S), TAGLINE, font=R.fit_font(TAGLINE, 1040 * S, 62 * S, R.REG), fill=R._rgba(T["tagline"]),
+           anchor="lm")
+    d.text((tx, cy + 135 * S), RUBRIC, font=R.fit_font(RUBRIC, 1040 * S, 34 * S, R.REG), fill=R._rgba(T["sub"]),
+           anchor="lm")
     return im.resize((W, H), Image.LANCZOS)
 
 
-def watermark(size=150):
-    S = size * SS
-    im = _circle_canvas(S, CARD)
+def theme_preview():
+    """Banner + round logo for every theme, stacked, to pick from."""
+    rows = []
+    for name in THEMES:
+        b = banner(name).resize((1280, 720), Image.LANCZOS).convert("RGB")
+        lg = logo_gauge(400, name)
+        mask = Image.new("L", (400, 400), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, 399, 399], fill=255)
+        row = Image.new("RGB", (1280 + 480, 780), (24, 24, 24))
+        row.paste(b, (20, 20))
+        row.paste(lg.convert("RGB"), (1340, 180), mask)
+        ImageDraw.Draw(row).text((1540, 640), name, font=R._font(R.BOLD, 40), fill=(235, 235, 235), anchor="mm")
+        rows.append(row)
+    sheet = Image.new("RGB", (rows[0].width, sum(r.height for r in rows)))
+    for i, r in enumerate(rows):
+        sheet.paste(r, (0, i * r.height))
+    return sheet
+
+
+def watermark(size=150, theme=THEME):
+    T, S = _theme(theme), size * SS
+    im = _circle_canvas(S, T)
     d = ImageDraw.Draw(im)
-    _gauge(d, S / 2, S * .62, S * .34, int(S * .09), ticks=False)
+    _gauge(d, S / 2, S * .62, S * .34, int(S * .09), T, ticks=False)
     return im.resize((size, size), Image.LANCZOS)
 
 
@@ -143,6 +197,7 @@ def make_all(out=OUT):
     Image.open(out / CHOSEN_LOGO).save(out / "logo.png"); paths.append(out / "logo.png")
     banner().convert("RGB").save(out / "banner.png"); paths.append(out / "banner.png")
     watermark().save(out / "watermark.png"); paths.append(out / "watermark.png")
+    theme_preview().save(out / "theme_options.jpg", quality=90); paths.append(out / "theme_options.jpg")
     return paths
 
 
