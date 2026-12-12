@@ -39,3 +39,23 @@ def test_thumbnail_text_has_shop_city_and_episode():
 def test_missing_photo_raises_clear_error(tmp_path):
     with pytest.raises(FileNotFoundError):
         thumbnail.render_thumbnail(tmp_path / "nope.jpg", drink(), tmp_path / "t.jpg")
+
+
+def test_caramel_thumbnail_washes_bottom_in_caramel_not_black(tmp_path):
+    p = tmp_path / "grey.jpg"
+    Image.new("RGB", (1080, 1920), (128, 128, 128)).save(p)
+    car = Image.open(thumbnail.render_thumbnail(p, drink(), tmp_path / "c.jpg", palette="caramel")).convert("RGB")
+    r, g, b = car.getpixel((20, 1880))
+    assert r > 120 and r > g > b                          # warm caramel, like the channel banner
+    dark = Image.open(thumbnail.render_thumbnail(p, drink(), tmp_path / "d.jpg")).convert("RGB")
+    assert sum(dark.getpixel((20, 1880))) < 150           # default palette still darkens to near-black
+
+
+def test_caramel_gauge_stays_visible_on_light_cups(tmp_path):
+    p = tmp_path / "cream.jpg"
+    Image.new("RGB", (1080, 1920), (245, 240, 228)).save(p)          # a cream paper cup fills the frame
+    im = Image.open(thumbnail.render_thumbnail(p, drink(), tmp_path / "c.jpg", palette="caramel")).convert("RGB")
+    sweep = im.getpixel((431, 1050))                                   # left end of the gauge arc
+    pivot = im.getpixel((540, 1060))
+    assert sum(abs(a - b) for a, b in zip(sweep, (214, 146, 80))) < 60
+    assert sum(pivot) < 200                                            # dark needle pivot

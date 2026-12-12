@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 import boba_index as bi
 
 # ---- settings -------------------------------------------------------------
-PALETTE = "brown_sugar"     # brown_sugar | matcha | taro | thai_tea | milk_ink
+PALETTE = "brown_sugar"     # brown_sugar | matcha | taro | thai_tea | milk_ink | caramel
 OUT_ROOT = Path(__file__).parent / "overlays"
 
 PALETTES = {
@@ -26,6 +26,9 @@ PALETTES = {
     "taro":        dict(card=(60, 45, 87), text=(241, 233, 255), sub=(200, 185, 230), accent=(201, 167, 255)),
     "thai_tea":    dict(card=(78, 42, 20), text=(255, 241, 224), sub=(240, 195, 150), accent=(255, 140, 43)),
     "milk_ink":    dict(card=(255, 255, 255), text=(27, 27, 27), sub=(110, 100, 90), accent=(228, 87, 46)),
+    # matches the channel art (brand/make_brand.py, THEME "caramel"); `shade`/`gauge`/`needle` are thumbnail-only
+    "caramel":     dict(card=(59, 34, 18), text=(255, 247, 233), sub=(255, 228, 192), accent=(255, 247, 233),
+                        shade=(168, 98, 46), gauge=(214, 146, 80), needle=(59, 34, 18)),
 }
 W, H = 1080, 1920
 FONTS = Path(__file__).parent / "fonts"

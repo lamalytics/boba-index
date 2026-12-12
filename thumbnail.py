@@ -28,8 +28,9 @@ def render_thumbnail(photo, drink: dict, out, palette: str = render.PALETTE) -> 
     P = render._pal(palette)
     chip, tease, shop, city = thumbnail_text(drink).split("\n")
     im = ImageOps.fit(Image.open(photo).convert("RGB"), (W, H), Image.LANCZOS).convert("RGBA")
-    # darken the lower half so text pops
+    # wash the lower half (black, or the palette's shade) so text pops
     g = np.zeros((H, W, 4), np.uint8)
+    g[..., :3] = P.get("shade", (0, 0, 0))
     g[..., 3] = (np.clip((np.arange(H) - H * 0.35) / (H * 0.5), 0, 1) ** 1.3 * 215).astype(np.uint8)[:, None]
     im.alpha_composite(Image.fromarray(g))
     d = ImageDraw.Draw(im)
@@ -40,10 +41,11 @@ def render_thumbnail(photo, drink: dict, out, palette: str = render.PALETTE) -> 
     # mini gauge with "?"
     cx, cy, r = W / 2, 1060, 120
     d.arc([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=(255, 255, 255, 90), width=24)
-    d.arc([cx - r, cy - r, cx + r, cy + r], 180, 300, fill=render._rgba(P["accent"]), width=24)
+    d.arc([cx - r, cy - r, cx + r, cy + r], 180, 300, fill=render._rgba(P.get("gauge", P["accent"])), width=24)
     a = math.radians(300)
-    d.line([(cx, cy), (cx + (r - 30) * math.cos(a), cy + (r - 30) * math.sin(a))], fill=(255, 255, 255, 255), width=8)
-    d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=(255, 255, 255, 255))
+    needle = render._rgba(P.get("needle", (255, 255, 255)))
+    d.line([(cx, cy), (cx + (r - 30) * math.cos(a), cy + (r - 30) * math.sin(a))], fill=needle, width=8)
+    d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=needle)
     ft = render.fit_font(tease, 980, 170)
     d.text((W / 2, 1230), tease, font=ft, fill=render._rgba(P["accent"]), anchor="mm",
            stroke_width=8, stroke_fill=(20, 12, 8, 255))
