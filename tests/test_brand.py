@@ -25,8 +25,9 @@ def test_banner_text_stays_in_safe_area():
     W, H = mb.BANNER
     sw, sh = mb.BANNER_SAFE
     x0, y0 = (W - sw) // 2, (H - sh) // 2
-    # cream wordmark pixels only appear inside the safe area
+    # wordmark-coloured pixels only appear inside the safe area
+    text = mb.THEMES[mb.THEME]["text"]
     cream = [(x, y) for x in range(0, W, 4) for y in range(0, H, 4)
-             if sum(abs(a - b) for a, b in zip(im.getpixel((x, y)), mb.TEXT)) < 30]
+             if sum(abs(a - b) for a, b in zip(im.getpixel((x, y)), text)) < 30]
     assert cream
     assert all(x0 <= x <= x0 + sw and y0 <= y <= y0 + sh for x, y in cream)

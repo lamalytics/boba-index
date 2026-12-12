@@ -28,7 +28,7 @@ TAGLINE = "Ranking every boba shop in America"
 RUBRIC = "Pearls 30 · Tea 30 · Sweetness 20 · Value 20 · 90+ gets Certified"
 BANNER, BANNER_SAFE = (2560, 1440), (1546, 423)
 CHOSEN_LOGO = "logo_a_gauge.png"          # picked 2026-12-12
-THEME = "brown_sugar"                     # brown_sugar | caramel | milk_tea  (see theme_options.jpg)
+THEME = "caramel"                         # picked 2026-12-12 (brown_sugar | caramel | milk_tea)
 
 # bg -> bg2 is a top-to-bottom gradient. The video overlays keep the dark brown_sugar cards either way.
 THEMES = {

@@ -17,7 +17,8 @@ Everything here is ready to paste into YouTube Studio. Nothing gets posted or sc
 ## Look
 | Role | Colour | Hex |
 |---|---|---|
-| Card / background | dark brown sugar | `#3B2A1E` |
+| Channel art background | caramel gradient | `#D69250` → `#A8622E` |
+| Overlay cards (in videos) | dark brown sugar | `#3B2A1E` |
 | Text | milk cream | `#F4E6D0` |
 | Secondary text | oat | `#C8AF91` |
 | Accent (gauge, chips) | caramel | `#D9A066` |
