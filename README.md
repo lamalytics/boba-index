@@ -42,7 +42,8 @@ board.head(10)
 ## Make the overlays for an episode
 ```python
 import render, motion, thumbnail
-render.render_episode(1)          # overlays/ep001/00a_tagline.png, 00b_stop.png, 00c_rules.png (Ep 1 only), 01_pearls.png ... 06_leaderboard.png
+render.render_episode(1)          # overlays/ep001/00a_tagline.png, 00b_stop.png, 00c_rules.png (Ep 1 only), 01_pearls.png ... 05_index.png,
+                                  # 05b_verdict.png (if verdict_line is logged), 06_leaderboard.png
 motion.render_motion_episode(1)   # overlays/ep001/overlay_alpha.mov + overlay_greenscreen.mp4
                                   # rules=True/False overrides the Ep-1-only "how it's scored" card
 # thumbnail: export a still from your hold shot first

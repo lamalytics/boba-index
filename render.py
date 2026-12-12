@@ -9,9 +9,11 @@ Frames 1-4 reveal one part each; frame 5 reveals the Boba Index (+ stamp if Cert
 frame 6 is the national leaderboard end card.
 """
 import math
+import re
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 
 import boba_index as bi
@@ -344,6 +346,48 @@ def draw_rules_card(t: float = None, palette: str = PALETTE) -> Image.Image:
     return _place(im)
 
 
+# ---- verdict caption (under the scorecard, after the Index) ----
+VERDICT_Y = (1162, 1214)            # screen px, between the card bottom (1130) and the safe-zone bottom (1248)
+VERDICT_MAX_W = 760
+
+
+def verdict_lines(text) -> list:
+    """Split a verdict into at most two balanced lines at sentence breaks. Missing/blank -> []."""
+    if text is None or (not isinstance(text, str) and pd.isna(text)):
+        return []
+    text = " ".join(str(text).split())
+    if not text:
+        return []
+    parts = re.split(r"(?<=[.?!])\s+", text)
+    if len(parts) == 1:
+        return [text]
+    k = min(range(1, len(parts)), key=lambda i: abs(len(" ".join(parts[:i])) - len(" ".join(parts[i:]))))
+    return [" ".join(parts[:k]), " ".join(parts[k:])]
+
+
+def draw_verdict(text, lines_in=(1, 1), palette: str = PALETTE) -> Image.Image:
+    """Verdict caption, centred under the card. lines_in: 0..1 fade per line."""
+    _pal(palette)
+    lines = verdict_lines(text)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if not lines:
+        return im
+    cx = _screen_box((CARD[0], 0, CARD[2], 0))
+    cx = (cx[0] + cx[2]) / 2
+    size = min(fit_font(line, VERDICT_MAX_W, 38).size for line in lines)
+    f = _font(BOLD, size)
+    for line, y, k in zip(lines, VERDICT_Y, lines_in):
+        if k <= 0:
+            continue
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).text((cx, y), line, font=f, fill=(255, 255, 255, 255), anchor="mm",
+                                   stroke_width=4, stroke_fill=INK)
+        if k < 1:
+            a = np.array(layer); a[..., 3] = (a[..., 3] * k).astype(np.uint8); layer = Image.fromarray(a)
+        im.alpha_composite(layer)
+    return im
+
+
 def render_intro(drink: dict, out_dir, rules: bool, palette: str = PALETTE) -> list:
     """Static intro frames: 00a_tagline, 00b_stop, and 00c_rules when rules is True."""
     out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
@@ -373,6 +417,9 @@ def render_episode(episode_no: int, source: str = "supabase", csv_path=bi.CSV_PA
     rules = int(episode_no) == 1 if rules is None else rules
     paths = render_intro(drink, out_dir, rules, palette)
     paths += render_scorecard(drink, out_dir, palette=palette)
+    if verdict_lines(drink.get("verdict_line")):
+        draw_verdict(drink["verdict_line"], palette=palette).save(out_dir / "05b_verdict.png")
+        paths.append(out_dir / "05b_verdict.png")
     highlight = (drink["shop_name"], drink["city"], drink["state"])
     paths.append(render_leaderboard(bi.leaderboard(df), highlight, out_dir / "06_leaderboard.png", palette=palette))
     return paths

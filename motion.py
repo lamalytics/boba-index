@@ -8,6 +8,7 @@ Timeline (matches templates/episode_script.md):
   4.5-7 s nothing (cup on the table shows clean)
   7 s     card slides up; Pearls counts up      12 s Tea   16 s Sweetness   19 s Value
   22 s    gauge needle sweeps to the Index       23.4 s stamp slams (if Certified)
+  23.6 s  verdict line 1 fades in under the card  25 s verdict line 2 (if a verdict is logged)
   27 s    leaderboard end card takes over        30 s end
 With the rules card (Episode 1 by default), "how it's scored" plays 4.5-8.5 s and everything
 from the scorecard on starts RULES_SHIFT (1.5 s) later, so the clip runs 31.5 s.
@@ -28,6 +29,7 @@ T_PARTS, COUNT = [7.4, 12.0, 16.0, 19.0], 0.6
 T_GAUGE, SWEEP = 22.0, 1.2
 T_STAMP, SLAM = 23.4, 0.18
 T_BOARD, FADE, ROWS = 27.0, 0.3, 0.9
+T_VERDICT, VERDICT_FADE = (23.6, 25.0), 0.3
 T_TAG_END, T_STOP_END, T_RULES, RULES_LEN = 2.0, 4.5, 4.5, 4.0
 RULES_SHIFT = T_RULES + RULES_LEN - T_CARD     # 1.5 s: scorecard waits for the rules card
 
@@ -72,6 +74,7 @@ def overlay_state(t: float, certified: bool, rules: bool = False) -> dict:
         stamp=(1 + 1.2 * (1 - slam)) if certified and t >= T_STAMP else None,
         board=board,
         rows_in=_p(t, T_BOARD + 0.1, ROWS),
+        verdict=[_ease(_p(t, v, VERDICT_FADE)) * (1 - board) for v in T_VERDICT],
         **intro,
     )
 
@@ -103,7 +106,7 @@ def overlay_frame(drink, board, highlight, t, palette=render.PALETTE, _cache=Non
         return _fade(render.draw_rules_card(s["rules_t"], palette), s["rules"])
     key = (round(s["card"], 3), tuple(round(r, 3) for r in s["reveal"]), round(s["gauge"], 3),
            s["show_index"], None if s["stamp"] is None else round(s["stamp"], 2),
-           round(s["board"], 3), round(s["rows_in"], 3))
+           round(s["board"], 3), round(s["rows_in"], 3), tuple(round(v, 3) for v in s["verdict"]))
     if _cache is not None and key in _cache:
         return _cache[key]
     canvas = Image.new("RGBA", (render.W, render.H), (0, 0, 0, 0))
@@ -111,6 +114,8 @@ def overlay_frame(drink, board, highlight, t, palette=render.PALETTE, _cache=Non
         card = render.draw_scorecard(drink, palette, s["reveal"], s["gauge"], s["show_index"], s["stamp"])
         dy = int((1 - s["card"]) * 400) if s["board"] == 0 else 0
         canvas.alpha_composite(_fade(card.crop((0, 0, render.W, render.H - dy)), s["card"]), (0, dy))
+        if any(s["verdict"]) and render.verdict_lines(drink.get("verdict_line")):
+            canvas.alpha_composite(render.draw_verdict(drink["verdict_line"], s["verdict"], palette))
     if s["board"] > 0:
         canvas.alpha_composite(_fade(render.draw_leaderboard(board, highlight, palette, s["rows_in"]), s["board"]))
     if _cache is not None:
