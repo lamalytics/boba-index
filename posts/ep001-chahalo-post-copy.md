@@ -59,6 +59,7 @@ Passes every check.
 
 **Posting time (suggestion only):** Sun Dec 13, ~11:30 am CT, or Mon Dec 14, ~6 pm CT. These are starting guesses until you have your own numbers.
 
-**Confirm before posting**
-- "I paid for my drink; not sponsored." True for this pickup order? Change it if not.
+**Confirmed:** not sponsored. Brian paid for this pickup order (confirmed Dec 12, 2026).
+
+**Optional before posting**
 - Optional honesty line: the Pearls score came from an earlier ChaHalo visit (this cup had no boba). Add "Pearls rated from an earlier visit." to the description if you want it on record.
