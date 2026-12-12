@@ -6,7 +6,7 @@
 Timeline (matches templates/episode_script.md):
   0-2 s   mission tagline + episode chip        2-4.5 s  stop chip ("FIRST STOP · PLANO, TX")
   4.5-7 s nothing (cup on the table shows clean)
-  7 s     card slides up; Pearls counts up      12 s Tea   16 s Sweetness   19 s Value
+  7 s     card slides up; Pearls counts up      12 s Tea   16 s Sweetness   19 s Value (+ price chip)
   22 s    gauge needle sweeps to the Index       23.4 s stamp slams (if Certified)
   23.6 s  verdict line 1 fades in under the card  25 s verdict line 2 (if a verdict is logged)
   27 s    leaderboard end card takes over        30 s end

@@ -121,6 +121,39 @@ def _place(design: Image.Image) -> Image.Image:
     return out
 
 
+# ---- price chip (inside the Value tile) ----
+PRICE_NOTE = "w/ tax"             # house rule: price_usd is what you paid, tax included
+PRICE_DETAIL_W = 240              # design px for "$8.65 w/ tax · 20 oz", right of the VALUE label
+PRICE_PER_OZ_SIZE = 40            # "43¢/oz", right of the score
+
+
+def _num(x):
+    return None if x is None or pd.isna(x) else float(x)
+
+
+def price_label(drink: dict):
+    """("43¢/oz", "$8.65 w/ tax · 20 oz") for the Value tile, or None if price or size is missing."""
+    price, size = _num(drink.get("price_usd")), _num(drink.get("size_oz"))
+    if price is None or not size:
+        return None
+    per = price / size
+    per_oz = f"{round(per * 100)}¢/oz" if per < 0.995 else f"${per:.2f}/oz"
+    size_txt = f"{size:g}" if size == int(size) else f"{size:.1f}"
+    return per_oz, f"${price:.2f} {PRICE_NOTE} · {size_txt} oz"
+
+
+def _price_chip(d, drink, x0, y0, k, P):
+    """Draw the price chip into the Value tile at (x0, y0), faded in by k (0..1)."""
+    label = price_label(drink)
+    if label is None or k <= 0:
+        return
+    per_oz, detail = label
+    a = int(255 * min(1.0, k))
+    right = x0 + 402
+    d.text((right, y0 + 38), detail, font=fit_font(detail, PRICE_DETAIL_W, 24, REG), fill=_rgba(P["sub"], a), anchor="rm")
+    d.text((right, y0 + 100), per_oz, font=_font(BOLD, PRICE_PER_OZ_SIZE), fill=_rgba(P["text"], a), anchor="rm")
+
+
 def _card(d, P):
     d.rounded_rectangle(CARD, 40, fill=_rgba(P["card"], 240))
     d.rounded_rectangle([360, 770, 720, 830], 30, fill=_rgba(P["accent"]))
@@ -176,6 +209,8 @@ def draw_scorecard(drink: dict, palette: str = PALETTE, reveal=(1, 1, 1, 1), gau
                    font=_font(REG, 32), fill=_rgba(P["sub"]), anchor="lm")
             if s:
                 d.rounded_rectangle([x0 + 28, y0 + 148, x0 + 28 + 374 * s / mx, y0 + 158], 5, fill=_rgba(P["accent"]))
+            if col == "value_20":
+                _price_chip(d, drink, x0, y0, k, P)
         else:
             d.text((x0 + 28, y0 + 100), "–", font=_font(BOLD, 72), fill=_rgba(track), anchor="lm")
     if stamp is not None and index >= bi.CERTIFIED_THRESHOLD:

@@ -9,6 +9,8 @@
 | control | [classic boba milk tea] | [ ] | $[ ] | [50%] | [regular] |
 | signature | [shop signature] | [ ] | $[ ] | [ ] | [ ] |
 
+Price = what you paid, **tax included** (the card shows it as "$8.65 w/ tax · 20 oz" plus ¢/oz in the Value tile).
+
 ## Running order
 | Time | On screen | VO |
 |---|---|---|
@@ -19,7 +21,7 @@
 | 7-12 s | Close-up of pearls on the straw or a spoon. **Scorecard frame 1 (Pearls).** | "Pearls: [PEARLS]/30. [one line: chew, warmth]" |
 | 12-16 s | Pour or swirl showing the tea colour. **Frame 2 (Tea).** | "Tea: [TEA]/30. [one line]" |
 | 16-19 s | Second sip. **Frame 3 (Sweetness).** | "Sweetness: [SWEET]/20." |
-| 19-22 s | Receipt or price on screen. **Frame 4 (Value).** | "Value: [VALUE]/20. [$/oz] an ounce." |
+| 19-22 s | Receipt or price on screen. **Frame 4 (Value)**: price chip shows ¢/oz and the price w/ tax. | "Value: [VALUE]/20. [$/oz] an ounce." |
 | 22-27 s | Hold on the cup. **Frame 5 (Index + stamp if ≥ 90).** Verdict caption fades in under the card, line 1 at 23.6 s, line 2 at 25 s. | "Boba Index: [INDEX]." If ≥ 90: "**Certified!**" (same delivery every time). Then the verdict: "Worth the drive? [..] In the area? [..]" |
 | 27-30 s | **Leaderboard end card** (this shop highlighted). | "Number [NATIONAL_RANK] in the country, [METRO_RANK] in [METRO]. Where to next?" |
 
