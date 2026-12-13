@@ -9,7 +9,9 @@ Boba Index = pearls /30 + tea /30 + sweetness /20 + value /20. A score of 90+ ge
 | `boba_index.py` | Validate a drink, save it, rank every shop (national + metro) |
 | `render.py` | Speed Gauge scorecard frames + leaderboard end card (transparent PNGs). `PALETTE` setting: caramel (default, matches the channel art), brown_sugar, matcha, taro, thai_tea, milk_ink |
 | `motion.py` | 30 s animated overlay timed to the script (31.5 s on Episode 1, with the rules card): mission tagline, stop chip, scorecard, leaderboard. `overlay_alpha.mov` + `overlay_greenscreen.mp4` |
-| `brand/` | Channel art (logo options, banner, watermark) from `brand/make_brand.py`, plus `channel-identity.md`: description, keywords, category |
+| `brand/` | Channel art (logo options, banner, watermark, Instagram/TikTok avatar in `brand/social/`) from `brand/make_brand.py`, plus `channel-identity.md`: description, keywords, category |
+| `docs/launch-kit.md` | Handles, bios and the sign-up checklist for YouTube, Instagram and TikTok |
+| `drive_sync.py` | Copies an episode's finished files into the Google Drive folder |
 | `post_copy.py` | Post copy for each Short (YouTube title options, description, tags, TikTok/Reels caption, pinned comment) built from the database row, plus a checker. Rules: `templates/post_copy.md`; output: `posts/` |
 | `thumbnail.py` | Cover image from a still: "CERTIFIED?" tease, never shows the score |
 | `docs/recording-guide.md` | A+B rig shoot plan, framing rule, voiceover setup |
@@ -51,6 +53,27 @@ motion.render_motion_episode(1)   # overlays/ep001/overlay_alpha.mov + overlay_g
 thumbnail.render_thumbnail("still.jpg", drink_row_dict, "overlays/ep001/thumbnail.jpg")
 ```
 Needs `ffmpeg` installed for motion (`brew install ffmpeg` on a Mac).
+
+## Cloud copy of every asset (Google Drive)
+Drive folder: [**Boba Index**](https://drive.google.com/drive/folders/1HfFDTW5YycCP-2bhmFLbTi0K0ZX6DyjC), owned by the Google account that holds the Fly the Ranks folder.
+```
+Boba Index/
+  Branding/      logo, banner, watermark, avatar_1080.png, channel-identity.md
+  Launch kit/    launch-kit.md
+  Episodes/
+    001 ChaHalo Plano TX/
+      final/     the exported video, captions (.srt), cover.jpg
+      overlays/  overlays/ep001/*
+      post-copy.md
+      raw/       camera footage (drag in by hand)
+```
+One-time setup: install [Google Drive for Desktop](https://www.google.com/drive/download/) and sign in with that account. Drive then appears as a folder on the Mac, so syncing is a plain copy (no API keys).
+```bash
+python drive_sync.py 1 --final ~/Movies/ep001_final.mp4 --captions ~/Movies/ep001.srt   # one episode
+python drive_sync.py 2 --name "Shop Name City ST" --final ...                         # new episode: name its folder once
+python drive_sync.py --brand                                                         # refresh Branding/ + Launch kit/
+```
+Only new or changed files are copied, so running it again is safe. If it can't find the folder, set `BOBA_DRIVE_DIR` to its path.
 
 ## Data lineage (where every number came from)
 Each drink row carries:
