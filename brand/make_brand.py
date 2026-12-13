@@ -8,6 +8,8 @@ Files (YouTube specs):
   logo.png                                                  the chosen profile picture (CHOSEN_LOGO)
   banner.png                                                2560x1440; text kept inside the 1546x423 centre safe area
   watermark.png                                             150x150 transparent, for Studio > Customization > Branding
+  social/avatar_1080.png                                    Instagram + TikTok profile picture (same gauge, 1080x1080)
+  social/profile_preview.png                                the avatar at each app's real display size, as circles
 """
 import math
 import sys
@@ -187,6 +189,31 @@ def watermark(size=150, theme=THEME):
     return im.resize((size, size), Image.LANCZOS)
 
 
+# profile picture: (upload size, size the app shows it at). Sources: Buffer 2026 image-size guide.
+PROFILE_SPECS = {"YouTube": (800, 98), "Instagram": (320, 110), "TikTok": (200, 100)}
+
+
+def social_avatar(size=1080, theme=THEME):
+    """Same gauge as logo.png, larger, so Instagram and TikTok can downscale it cleanly."""
+    return logo_gauge(size, theme).convert("RGB")
+
+
+def profile_preview(avatar, pad=40):
+    """The avatar as each app shows it: a small circle. Checks the wordmark still reads."""
+    shown = [s for _, s in PROFILE_SPECS.values()]
+    W = sum(shown) + pad * (len(shown) + 1) + 120
+    sheet = Image.new("RGB", (W, max(shown) + 2 * pad + 40), (250, 250, 250))
+    d = ImageDraw.Draw(sheet)
+    x = pad
+    for name, (_, s) in PROFILE_SPECS.items():
+        mask = Image.new("L", (s, s), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, s - 1, s - 1], fill=255)
+        sheet.paste(avatar.resize((s, s), Image.LANCZOS), (x, pad), mask)
+        d.text((x + s / 2, pad + max(shown) + 22), f"{name} {s}px", font=R._font(R.REG, 16), fill=(60, 60, 60), anchor="mm")
+        x += s + pad + 40
+    return sheet
+
+
 def make_all(out=OUT):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     logos = [("A  Gauge", logo_gauge()), ("B  Stamp", logo_stamp()), ("C  Monogram", logo_monogram())]
@@ -198,6 +225,10 @@ def make_all(out=OUT):
     banner().convert("RGB").save(out / "banner.png"); paths.append(out / "banner.png")
     watermark().save(out / "watermark.png"); paths.append(out / "watermark.png")
     theme_preview().save(out / "theme_options.jpg", quality=90); paths.append(out / "theme_options.jpg")
+    (out / "social").mkdir(exist_ok=True)
+    av = social_avatar()
+    av.save(out / "social" / "avatar_1080.png"); paths.append(out / "social" / "avatar_1080.png")
+    profile_preview(av).save(out / "social" / "profile_preview.png"); paths.append(out / "social" / "profile_preview.png")
     return paths
 
 

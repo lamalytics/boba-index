@@ -6,7 +6,7 @@ Everything here is ready to paste into YouTube Studio. Nothing gets posted or sc
 | | |
 |---|---|
 | **Name** | Boba Index |
-| **Handle** | `@BobaIndex` first choice. Backups: `@TheBobaIndex`, `@BobaIndexUSA`. (Availability not checked: YouTube shows it when you type it in.) |
+| **Handle** | YouTube `@bobaindex` (live). TikTok `@bobaindex`, Instagram `@bobaindexusa` (`@bobaindex` is taken there). See `docs/launch-kit.md`. |
 | **Tagline** | Ranking every boba shop in America. |
 | **Format** | Faceless POV Shorts, about 30 s: hands and drink only, your own voiceover, one score out of 100, "Certified!" at 90+. |
 | **Voice** | Calm, specific, deadpan. One honest line per score; the verdict lands in a single sentence. |

@@ -31,3 +31,10 @@ def test_banner_text_stays_in_safe_area():
              if sum(abs(a - b) for a, b in zip(im.getpixel((x, y)), text)) < 30]
     assert cream
     assert all(x0 <= x <= x0 + sw and y0 <= y <= y0 + sh for x, y in cream)
+
+
+def test_social_avatar_and_preview(tmp_path):
+    names = {p.name: p for p in mb.make_all(tmp_path)}
+    av = Image.open(names["avatar_1080.png"])
+    assert av.size == (1080, 1080) and av.mode == "RGB"     # IG/TikTok want square, no transparency
+    assert Image.open(names["profile_preview.png"]).height > max(s for _, s in mb.PROFILE_SPECS.values())
