@@ -49,10 +49,12 @@ The hook has to be your **real first sip**, so set up everything before you tast
 ## 4. Before you leave the shop: score it
 While the taste is fresh, type into Notes:
 ```
-control:   pearls __/30  tea __/30  sweetness __/20  value __/20
-signature: pearls __/30  tea __/30  sweetness __/20  value __/20
+control:   pearls __/30  tea __/30  sweetness __/20  price w/ tax $__  size __ oz
+signature: pearls __/30  tea __/30  sweetness __/20  price w/ tax $__  size __ oz
 verdict line: ________
 ```
+Sweetness is balance: order 50% sugar, and score whether you still taste the tea and its fragrance (not a sugar bomb).
+Value is worked out from price per ounce at home, so just write down the price with tax and the cup size.
 Optional for the data angle: wait time in minutes.
 
 ## 5. At home: log, render, voiceover

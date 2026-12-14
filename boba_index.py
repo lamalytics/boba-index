@@ -26,7 +26,14 @@ import pandas as pd
 
 # ---- settings (change here, nowhere else) ---------------------------------
 CERTIFIED_THRESHOLD = 90          # Boba Index >= this gets the stamp (frozen onto each row when scored)
-RUBRIC_VERSION = "v1"             # bump if the scoring rules/weights ever change
+RUBRIC_VERSION = "v2"             # bump if the scoring rules/weights ever change (v2: value from price per oz)
+# Value /20 comes from price per ounce (price w/ tax / size), anchored to Ep 1 ChaHalo (43¢/oz -> 13):
+#   value = 20 - (cents_per_oz - VALUE_FULL_MARKS_CENTS) / VALUE_CENTS_PER_POINT, capped 0-20, rounded
+#   30¢/oz or less = 20 · 43¢ = 13 · 50¢ = 10 · 70¢/oz or more = 0
+VALUE_FULL_MARKS_CENTS = 30
+VALUE_CENTS_PER_POINT = 2
+# Sweetness /20 is balance, not sweetness: order 50% sugar; full marks when you still taste the tea and
+# its fragrance, low marks for a sugar bomb.
 LEADERBOARD_DRINK = "control"     # which drink the leaderboard ranks
 CSV_PATH = Path(__file__).parent / "data" / "boba_index_log.csv"
 ENV_PATH = Path(__file__).parent / ".env"
@@ -35,7 +42,7 @@ PROJECT_REF = "iojrinlnhgpxwvtkfhjf"   # the boba-index Supabase project; anythi
 PARTS = {"pearls_30": 30, "tea_30": 30, "sweetness_20": 20, "value_20": 20}   # column -> max points
 ROLES = ("control", "signature")
 REQUIRED = ["shoot_date", "state", "metro", "city", "shop_name", "drink_role", "drink_name",
-            "size_oz", "price_usd", *PARTS]
+            "size_oz", "price_usd", "pearls_30", "tea_30", "sweetness_20"]   # value_20: from price
 GENERATED = ["price_per_oz", "boba_index", "certified"]        # computed here AND by Postgres
 STAMPS = ["drink_uid", "source", "ingested_by", "ingest_batch_id"]   # set by add_drink, never by caller
 CSV_ONLY = ["ingested_at", "synced_at"]                         # Supabase has created_at / its own row
@@ -81,15 +88,26 @@ def drink_uid(clean: dict) -> str:
 
 
 # ---- validation ---------------------------------------------------------------
+def value_score(price_usd, size_oz) -> int:
+    """Value /20 from price per ounce. Use the price paid WITH tax ($8.65 / 20 oz -> 43.25¢ -> 13)."""
+    cents = Decimal(str(price_usd)) / Decimal(str(size_oz)) * 100
+    raw = Decimal(20) - (cents - VALUE_FULL_MARKS_CENTS) / VALUE_CENTS_PER_POINT
+    return int(min(Decimal(20), max(Decimal(0), raw)).quantize(Decimal(1), ROUND_HALF_UP))
+
+
 def validate(row: dict) -> dict:
     """Check one drink. Raises ValueError naming the bad field. Returns a cleaned copy with
-    price_per_oz, boba_index, certified (+ the threshold/rubric used) and drink_uid added."""
+    price_per_oz, boba_index, certified (+ the threshold/rubric used) and drink_uid added.
+    Leave value_20 out and it is computed from price per ounce (value_score); pass it only to override."""
     out = {k: v for k, v in row.items()
            if k in COLUMNS and k not in GENERATED and k not in STAMPS and k not in CSV_ONLY}
     for f in REQUIRED:
         if _blank(out.get(f)):
             raise ValueError(f"{f} is required")
+    value_from_price = _blank(out.get("value_20"))
     for f, mx in PARTS.items():
+        if f == "value_20" and value_from_price:
+            continue                      # filled in below, once price and size are checked
         raw = out[f]
         try:
             v = float(raw)
@@ -107,6 +125,8 @@ def validate(row: dict) -> dict:
             raise ValueError(f"{f} must be a number {rule}, got {out[f]!r}") from None
         if not val.is_finite() or not ok(val):
             raise ValueError(f"{f} must be a number {rule}, got {out[f]!r}")
+    if value_from_price:
+        out["value_20"] = value_score(out["price_usd"], out["size_oz"])
     st = str(out["state"]).strip().upper()
     if len(st) != 2 or not st.isalpha():
         raise ValueError(f"state must be a 2-letter code like TX, got {out['state']!r}")

@@ -136,3 +136,37 @@ def test_validate_accepts_score_typed_as_text():
 def test_validate_rejects_non_number_score_naming_field():
     with pytest.raises(ValueError, match="tea_30"):
         bi.validate(drink(tea_30="abc"))
+
+
+# --- value from price per ounce (rubric v2) -----------------------------------
+@pytest.mark.parametrize("price,size,expected", [
+    (8.65, 20, 13),    # Ep 1 ChaHalo, Plano: $8.65 w/ tax, 20 oz = 43.25¢/oz (the anchor)
+    (6.00, 20, 20),    # 30¢/oz = full marks
+    (4.00, 20, 20),    # under 30¢ still capped at 20
+    (10.00, 20, 10),   # 50¢/oz, the "outrageous" $10 cup
+    (14.00, 20, 0),    # 70¢/oz = 0
+    (20.00, 20, 0),    # over 70¢ capped at 0
+    (6.50, 24, 20),    # 27¢/oz
+])
+def test_value_score_formula(price, size, expected):
+    assert bi.value_score(price, size) == expected
+
+
+def test_validate_fills_value_from_price_when_left_out():
+    row = drink(price_usd=8.65, size_oz=20); del row["value_20"]
+    out = bi.validate(row)
+    assert out["value_20"] == 13
+    assert out["boba_index"] == 27 + 24 + 17 + 13
+    assert out["rubric_version"] == "v2"
+
+
+def test_validate_keeps_a_typed_value_as_an_override():
+    assert bi.validate(drink(value_20=15))["value_20"] == 15
+
+
+def test_chahalo_row_still_scores_13():
+    row = drink(shop_name="ChaHalo", drink_name="Osmanthus Oolong Milk Tea", price_usd=8.65, size_oz=20,
+                pearls_30=22, tea_30=27, sweetness_20=17)
+    del row["value_20"]
+    out = bi.validate(row)
+    assert (out["value_20"], out["boba_index"]) == (13, 79)

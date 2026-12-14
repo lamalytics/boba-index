@@ -3,6 +3,16 @@
 Faceless POV Shorts ranking boba shops across the US.
 Boba Index = pearls /30 + tea /30 + sweetness /20 + value /20. A score of 90+ gets **Certified!**
 
+**Scoring rubric (v2)**
+- **Pearls /30, Tea /30:** your tasting.
+- **Sweetness /20 = balance.** Order 50% sugar. Full marks when you can still taste the tea and its fragrance; low marks for a sugar bomb.
+- **Value /20 = price per ounce**, computed for you (`bi.value_score`). Use the price paid **with tax**.
+  `value = 20 - (cents_per_oz - 30) / 2`, capped 0-20, rounded. Anchored to Ep 1 ChaHalo ($8.65 w/ tax, 20 oz = 43¢/oz = 13).
+
+  | ¢/oz | 30 or less | 43 (ChaHalo) | 50 (a ~$10 cup) | 70 or more |
+  |---|---|---|---|---|
+  | Value | 20 | 13 | 10 | 0 |
+
 ## What's here
 | Path | What it is |
 |---|---|
@@ -30,7 +40,8 @@ import boba_index as bi
 bi.add_drink(dict(episode_no=1, shoot_date="2026-12-14", state="TX", metro="DFW", city="Plano",
                   shop_name="<shop>", drink_role="control", drink_name="Classic Milk Tea",
                   size_oz=24, price_usd=6.50, sugar_level="50%", ice_level="regular",
-                  pearls_30=None, tea_30=None, sweetness_20=None, value_20=None))  # <- fill in your real scores
+                  pearls_30=None, tea_30=None, sweetness_20=None))  # <- fill in your real scores
+                                                                     # value_20 is computed from price/size
 board = bi.leaderboard(bi.load_drinks())
 board.head(10)
 ```
