@@ -1,0 +1,32 @@
+platform,metric,unit,definition,where
+youtube,views,count,Shorts views (since 2025 every start or replay counts),Studio > Analytics > Overview
+youtube,engaged_views,count,Views after the first few seconds (the old Shorts view count),Studio > Analytics > Advanced
+youtube,shown_in_feed,count,Times the Short was shown in the Shorts feed,Studio > Analytics > Engagement (Viewed vs swiped away card)
+youtube,stayed_to_watch_pct,pct,Share of feed showings where the viewer stayed instead of swiping away,Viewed vs swiped away card
+youtube,avg_view_duration_s,seconds,Average view duration,Studio > Analytics > Engagement
+youtube,avg_pct_viewed,pct,Average percentage of the Short watched (can pass 100 with replays),Studio > Analytics > Engagement
+youtube,likes,count,Likes,Studio > Analytics
+youtube,comments,count,Comments,Studio > Analytics
+youtube,shares,count,Shares,Studio > Analytics
+youtube,subscribers_gained,count,Subscribers gained from this Short,Studio > Analytics
+youtube,length_s,seconds,Length of the posted cut,the final mp4
+tiktok,views,count,Video views,TikTok Studio > Analytics > the video
+tiktok,avg_watch_time_s,seconds,Average watch time,TikTok Studio video analytics
+tiktok,watched_full_pct,pct,Share of viewers who watched to the end,TikTok Studio video analytics
+tiktok,likes,count,Likes,TikTok Studio
+tiktok,comments,count,Comments,TikTok Studio
+tiktok,shares,count,Shares,TikTok Studio
+tiktok,saves,count,Saves,TikTok Studio
+tiktok,new_followers,count,Followers gained from this video,TikTok Studio
+tiktok,for_you_pct,pct,Share of views from the For You feed,Traffic source
+tiktok,search_pct,pct,Share of views from search,Traffic source
+instagram,views,count,Views (plays),Insights on the Reel
+instagram,reach,count,Accounts reached,Insights on the Reel
+instagram,avg_watch_time_s,seconds,Average watch time,Insights on the Reel (app)
+instagram,skip_rate_pct,pct,Share of viewers who scrolled past in the first 3 seconds,Insights on the Reel (app)
+instagram,likes,count,Likes,Insights
+instagram,comments,count,Comments,Insights
+instagram,shares,count,Shares / sends,Insights
+instagram,saves,count,Saves,Insights
+instagram,follows,count,Follows from this Reel,Insights
+instagram,non_follower_pct,pct,Share of views from non-followers,Insights
