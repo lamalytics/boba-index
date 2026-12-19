@@ -20,7 +20,7 @@ Change it only with the creator. Agents may propose a change in their report; th
 2. **TikTok** (same cut, own caption and 5 hashtags).
 3. **Instagram Reels** (same cut, own caption; handle not final yet).
 
-**Accounts the reviewer must land on** (check on every visit, switch if needed): YouTube `@bobaindex`; TikTok and Instagram handles to be confirmed by the creator (TikTok `@bobaindex` and Instagram `@bobaindexusa` were the candidates). If a handle here is blank or unconfirmed, the reviewer stops on that platform and asks.
+**Accounts the reviewer must land on** (check on every visit, switch if needed; confirmed by the creator 2026-12-19): YouTube `@bobaindex`, TikTok `@bobaindex`, Instagram `@boba_index`. Any other handle is the wrong account.
 
 ## 4. Format menu
 | Code | Format | Hook template | Status |
