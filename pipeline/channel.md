@@ -53,7 +53,7 @@ Boba Index = sum, out of 100. **90+ gets Certified.**
 Scores, tasting notes and verdicts come only from the creator's own words. No agent ever writes a score.
 
 ## 6. House look (summary; full rules in the `video` skill)
-Caramel palette from `render.py`, **Fredoka** (650 bold / 420 regular), drink-only cover, hook-first leaderboard with a "?" row, motto on screen 3 times, faceless, no names on cups.
+Caramel palette from `render.py`, **Fredoka** (650 bold / 420 regular), drink-only cover, straw-stab open with its own sound before any voice, no blur, pearl money shot, storefront at 3-5 s, leaderboard last, motto on screen 3 times, faceless, no names on cups.
 
 ## 7. Sources for numbers
 | Number | Source | Label |

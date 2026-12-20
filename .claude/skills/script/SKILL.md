@@ -14,13 +14,16 @@ description: Boba Index script step. Before the shoot, write the shot list; afte
 
 ## A. Before the shoot: `boba_index_NNN_shotlist.md`
 - Order: classic milk tea (control), **50% sugar**, regular ice unless the shop says otherwise. Clear cup if offered.
-- Shots (hands and drink only; 3 takes of each):
-  1. Frame 1 concept A/B/C (3 options, e.g. pearls being scooped, straw punch, layered pour).
-  2. Storefront, sign only, no people, mind window reflections.
-  3. Cup in hand, upright, centred, label/sticker turned **away** (no names on cups).
-  4. Straw in + pearls close-up; shake showing the tea colour.
-  5. Cup on a plain surface, 5 s hold, for the score reveal and the cover.
-  6. Receipt with the total (tax included) and size, for the fact check only. Never shown with a name.
+- Start from the template `Episodes/boba_index_shotlist_template.md` (private episodes folder). Its 7 rules are standing creator rules (2026-12-20) and apply to every episode:
+  1. **Frame 1 = action on the drink:** straw stab through the seal at the shop's table, interior behind it. Backup stab in the car.
+  2. **Sound before voice:** 0 to about 1.5 s is the stab sound only.
+  3. **No blur:** Portrait/Cinematic mode off; only names, plates and faces are hidden, in the edit.
+  4. **Pearl money shot:** pearls pulled up the clear straw, or a tilt/swirl in the light (1.5 to 3 s, and the Pearls pill).
+  5. **Clean stab audio:** phone close, quiet moment, 3 takes.
+  6. **Storefront later:** 2 to 3 s cutaway at about 3 to 5 s, no people, mind reflections.
+  7. **No people anywhere:** hands and drink only; inside, only the drink, tables and decor.
+- Other shots: hero push-in (sharp) and cover still on the table; setting clips; first sip; price with the receipt (name covered, fact check only).
+- Include a "first 5 seconds" table: time, picture, sound, on-screen text.
 - Notes for the creator to say right after tasting (in their own words): pearls, tea, sweetness at 50%, one-line verdict.
 
 ## B. After the shoot: `boba_index_NNN_vo.md`
@@ -28,12 +31,12 @@ Top of the file, exactly:
 ```
 # Boba Index #NNN: <Shop>, <City> <ST>
 **Approval:** pending
-**Learnings applied:** L001 (hook-first leaderboard), ...
+**Learnings applied:** ...
 ```
 Then:
 - **Logline** (one sentence) and **stakes** (can it beat #1 at <score>? can it hit 90?).
 - **Creator's numbers:** size, price w/ tax, ¢/oz, the four scores and total, verdict. Copied from the creator's words or the drink row; nothing added. Missing → leave blank and list it in the report.
-- **VO table:** `Time | On screen | Line`, in the structure from the `video` skill: hook (0-6 s, leaderboard with "?" row), storefront, cup + price chip, four pills, payoff (scorecard, "N SHORT OF CERTIFIED" / "Certified!"), end board, verdict, "Where should we go next?". About 2.5 words per second. Tasting lines use the creator's own words.
+- **VO table:** `Time | On screen | Line`, in the structure from the `video` skill: stab sound with no VO (0 to about 1.5 s), hook question over the pearl shot (for example "Is <Shop> in <City> worth it?"), shop and city over the storefront cutaway (3 to 5 s), cup + price chip, four pills, the fixed **catchphrase** right before the score (creator picks it; until then write `[catchphrase: pending creator pick]`), payoff (scorecard, "N SHORT OF CERTIFIED" / "Certified!"), verdict, leaderboard last, "Where should we go next?". **No rules explanation** in the VO or on a card. Target 35 to 40 s. About 2.5 words per second. Tasting lines use the creator's own words.
 - **CTA:** "Where should we go next?"
 - **Search line:** the 3 searches this Short should win (`<shop> <city>`, `<shop> boba review`, `<city> boba`).
 - **Motto check:** "90+ gets Certified" placed 3 times.

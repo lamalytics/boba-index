@@ -1,6 +1,6 @@
 ---
 name: animator
-description: "Boba Index silent-cut builder: cleans the footage so the drink is the focus, draws the Fredoka caramel overlay with the hook-first leaderboard, and renders the no-VO cut, cover and contact sheet. Use for \"build the cut\", \"make the overlay\", \"make the cover\"."
+description: "Boba Index silent-cut builder: cleans the footage so the drink is the focus, draws the Fredoka caramel overlay with the drink-action open and the leaderboard last, and renders the no-VO cut, cover and contact sheet. Use for \"build the cut\", \"make the overlay\", \"make the cover\"."
 tools: Read, Write, Edit, Bash, Glob, Grep
 skills:
   - video
