@@ -31,8 +31,18 @@ Aim for 35 to 40 seconds, in this order:
 3. Storefront and city, at about 3 to 5 seconds.
 4. Price with tax and cup size.
 5. Pearls, tea, sweetness and value, one at a time.
-6. Total score. At 90 or up, the creator says the catchphrase, "Certified!", as the stamp lands. Under 90, the screen shows "N SHORT OF CERTIFIED" and nobody says it. Then the verdict.
+6. Total score, then the catchphrase with a thumb (see below), then the verdict.
 7. Leaderboard last, then "Where should we go next?"
+
+The catchphrase comes right after the total in every episode, with a hands-only thumb shot:
+
+| Total | Say | Thumb | On screen |
+|---|---|---|---|
+| 90 or up | "Certified!" | up | Certified stamp |
+| 70 to 89 | "Not Certified." | sideways | "N SHORT OF CERTIFIED" |
+| Under 70 | "Not Certified." | down | "N SHORT OF CERTIFIED" |
+
+The creator said "70 to 80" for the sideways thumb. Using it for 81 to 89 too is our assumption until they confirm.
 
 Don't explain the scoring rules in the video. Don't blur the background. Never show people, and hide any names or license plates. Use Fredoka on the caramel palette. The cover is a clean shot of the drink and never gives away the score.
 

@@ -13,7 +13,7 @@ Change it only with the creator. Agents may propose a change in their report; th
 - **Tone:** calm, specific, deadpan. One honest line per score. The verdict lands in one sentence.
 - **Words we never use:** "insane", "game-changer", "best ever", "obsessed", "literally", "you won't believe", "smash that", "hidden gem" (unless the creator says it first).
 - **Claims we never make:** a score the creator did not give; a tasting note the creator did not say; a price not paid or not read off the shop's own page; "open now", hours or wait times in post copy; "certified" for anything under 90; "sponsored" or "not sponsored" without the creator confirming it for that episode.
-- **Fixed lines:** motto **"90+ gets Certified"**; catchphrase **"Certified!"** (spoken right after the total, only at 90 or up); disclosure **"I paid for my drink; not sponsored."** (only after the creator confirms it for that episode); sign-off **"Where should we go next?"**.
+- **Fixed lines:** motto **"90+ gets Certified"**; catchphrase right after the total, **"Certified!"** at 90 or up and **"Not Certified."** under 90, with the thumb from the table in `CLAUDE.md`; disclosure **"I paid for my drink; not sponsored."** (only after the creator confirms it for that episode); sign-off **"Where should we go next?"**.
 
 ## 3. Platform order
 1. **YouTube Shorts** (primary). Every decision (shop, hook, title, length, cover) is made for Shorts first.

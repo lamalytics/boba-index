@@ -22,7 +22,7 @@ description: Boba Index script step. Before the shoot, write the shot list; afte
   5. **Clean stab audio:** phone close, quiet moment, 3 takes.
   6. **Storefront later:** 2 to 3 s cutaway at about 3 to 5 s, no people, mind reflections.
   7. **No people anywhere:** hands and drink only; inside, only the drink, tables and decor.
-- Other shots: hero push-in (sharp) and cover still on the table; setting clips; first sip; price with the receipt (name covered, fact check only).
+- Other shots: hero push-in (sharp) and cover still on the table; setting clips; first sip; price with the receipt (name covered, fact check only); all three thumbs (up, sideways, down), hand only, since the total isn't known yet.
 - Include a "first 5 seconds" table: time, picture, sound, on-screen text.
 - Notes for the creator to say right after tasting (in their own words): pearls, tea, sweetness at 50%, one-line verdict.
 
@@ -36,11 +36,11 @@ Top of the file, exactly:
 Then:
 - **Logline** (one sentence) and **stakes** (can it beat #1 at <score>? can it hit 90?).
 - **Creator's numbers:** size, price w/ tax, ¢/oz, the four scores and total, verdict. Copied from the creator's words or the drink row; nothing added. Missing → leave blank and list it in the report.
-- **VO table:** `Time | On screen | Line`, in the structure from the `video` skill: stab sound with no VO (0 to about 1.5 s), hook question over the pearl shot (for example "Is <Shop> in <City> worth it?"), shop and city over the storefront cutaway (3 to 5 s), cup + price chip, four pills, payoff (total score, then the **catchphrase "Certified!"** only if the total is 90 or up; under 90 leave it out of the VO and show "N SHORT OF CERTIFIED"), verdict, leaderboard last, "Where should we go next?". **No rules explanation** in the VO or on a card. Target 35 to 40 s. About 2.5 words per second. Tasting lines use the creator's own words.
+- **VO table:** `Time | On screen | Line`, in the structure from the `video` skill: stab sound with no VO (0 to about 1.5 s), hook question over the pearl shot (for example "Is <Shop> in <City> worth it?"), shop and city over the storefront cutaway (3 to 5 s), cup + price chip, four pills, payoff (total score, then the **catchphrase** with its thumb shot: "Certified!" at 90 or up, "Not Certified." under 90 with "N SHORT OF CERTIFIED" on screen), verdict, leaderboard last, "Where should we go next?". **No rules explanation** in the VO or on a card. Target 35 to 40 s. About 2.5 words per second. Tasting lines use the creator's own words.
 - **CTA:** "Where should we go next?"
 - **Search line:** the 3 searches this Short should win (`<shop> <city>`, `<shop> boba review`, `<city> boba`).
 - **Motto check:** "90+ gets Certified" placed 3 times.
-- **Catchphrase check:** add up the four scores. 90 or up: "Certified!" is the line right after the total. 89 or less: it is not in the VO. If a score is missing, leave the line blank and ask.
+- **Catchphrase check:** add up the four scores. The line right after the total is "Certified!" with a thumb up at 90 or up, "Not Certified." with a sideways thumb at 70 to 89, and "Not Certified." with a thumb down under 70. For a total of 81 to 89, list the thumb as an open question until the creator confirms that range. If a score is missing, leave the line blank and ask.
 
 ## C. `boba_index_NNN_hooks.txt`
 5 hook options. Score each 1-5 on specificity, stakes, curiosity, brevity (≤ 10 words), searched noun; total /25. The score is a tiebreaker, not a target. Mark the recommendation.
