@@ -25,7 +25,7 @@ Reference build: Episode 2 (`Episodes/002 Chicha San Chen Carrollton TX/working/
 3. **3 to 5 s:** storefront cutaway; chip `STOP #N · CITY, ST` + tagline `RANKING EVERY BOBA SHOP IN AMERICA`.
 4. **Cup in hand:** chip `<size> OZ · $<price> W/ TAX` (price always with tax). Chips never sit on the lid.
 5. **Tasting:** Pearls, Tea, Sweetness, Value pills in that order, each with the creator's own tasting words; the Value pill shows ¢/oz.
-6. **Payoff:** the catchphrase line, then scorecard + gauge sweep to the total; `<score> BEATS <score>` if it does; `N SHORT OF CERTIFIED` under 90, the Certified stamp at 90+.
+6. **Payoff:** scorecard + gauge sweep to the total; `<score> BEATS <score>` if it does; at 90+ the Certified stamp lands on the creator's spoken catchphrase, "Certified!"; under 90 show `N SHORT OF CERTIFIED`, no stamp.
 7. **Rankings last:** leaderboard with the new rank, `NEW #1` if so; verdict caption from the creator's VO; `90+ GETS CERTIFIED`; `WHERE SHOULD WE GO NEXT?`. No rules card or rules line.
 - **Motto "90+ gets Certified" shows 3 times:** hook footer, after the score, end card.
 

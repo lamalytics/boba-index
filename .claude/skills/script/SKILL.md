@@ -36,10 +36,11 @@ Top of the file, exactly:
 Then:
 - **Logline** (one sentence) and **stakes** (can it beat #1 at <score>? can it hit 90?).
 - **Creator's numbers:** size, price w/ tax, ¢/oz, the four scores and total, verdict. Copied from the creator's words or the drink row; nothing added. Missing → leave blank and list it in the report.
-- **VO table:** `Time | On screen | Line`, in the structure from the `video` skill: stab sound with no VO (0 to about 1.5 s), hook question over the pearl shot (for example "Is <Shop> in <City> worth it?"), shop and city over the storefront cutaway (3 to 5 s), cup + price chip, four pills, the fixed **catchphrase** right before the score (creator picks it; until then write `[catchphrase: pending creator pick]`), payoff (scorecard, "N SHORT OF CERTIFIED" / "Certified!"), verdict, leaderboard last, "Where should we go next?". **No rules explanation** in the VO or on a card. Target 35 to 40 s. About 2.5 words per second. Tasting lines use the creator's own words.
+- **VO table:** `Time | On screen | Line`, in the structure from the `video` skill: stab sound with no VO (0 to about 1.5 s), hook question over the pearl shot (for example "Is <Shop> in <City> worth it?"), shop and city over the storefront cutaway (3 to 5 s), cup + price chip, four pills, payoff (total score, then the **catchphrase "Certified!"** only if the total is 90 or up; under 90 leave it out of the VO and show "N SHORT OF CERTIFIED"), verdict, leaderboard last, "Where should we go next?". **No rules explanation** in the VO or on a card. Target 35 to 40 s. About 2.5 words per second. Tasting lines use the creator's own words.
 - **CTA:** "Where should we go next?"
 - **Search line:** the 3 searches this Short should win (`<shop> <city>`, `<shop> boba review`, `<city> boba`).
 - **Motto check:** "90+ gets Certified" placed 3 times.
+- **Catchphrase check:** add up the four scores. 90 or up: "Certified!" is the line right after the total. 89 or less: it is not in the VO. If a score is missing, leave the line blank and ask.
 
 ## C. `boba_index_NNN_hooks.txt`
 5 hook options. Score each 1-5 on specificity, stakes, curiosity, brevity (≤ 10 words), searched noun; total /25. The score is a tiebreaker, not a target. Mark the recommendation.

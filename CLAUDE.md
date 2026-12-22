@@ -31,7 +31,7 @@ Aim for 35 to 40 seconds, in this order:
 3. Storefront and city, at about 3 to 5 seconds.
 4. Price with tax and cup size.
 5. Pearls, tea, sweetness and value, one at a time.
-6. Catchphrase (the creator hasn't picked one yet), total score, then the verdict.
+6. Total score. At 90 or up, the creator says the catchphrase, "Certified!", as the stamp lands. Under 90, the screen shows "N SHORT OF CERTIFIED" and nobody says it. Then the verdict.
 7. Leaderboard last, then "Where should we go next?"
 
 Don't explain the scoring rules in the video. Don't blur the background. Never show people, and hide any names or license plates. Use Fredoka on the caramel palette. The cover is a clean shot of the drink and never gives away the score.
