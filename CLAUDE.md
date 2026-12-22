@@ -42,8 +42,6 @@ The catchphrase comes right after the total in every episode, with a hands-only 
 | 70 to 89 | "Not Certified." | sideways | "N SHORT OF CERTIFIED" |
 | Under 70 | "Not Certified." | down | "N SHORT OF CERTIFIED" |
 
-The creator said "70 to 80" for the sideways thumb. Using it for 81 to 89 too is our assumption until they confirm.
-
 Don't explain the scoring rules in the video. Don't blur the background. Never show people, and hide any names or license plates. Use Fredoka on the caramel palette. The cover is a clean shot of the drink and never gives away the score.
 
 ## How we write

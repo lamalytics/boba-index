@@ -40,7 +40,7 @@ Then:
 - **CTA:** "Where should we go next?"
 - **Search line:** the 3 searches this Short should win (`<shop> <city>`, `<shop> boba review`, `<city> boba`).
 - **Motto check:** "90+ gets Certified" placed 3 times.
-- **Catchphrase check:** add up the four scores. The line right after the total is "Certified!" with a thumb up at 90 or up, "Not Certified." with a sideways thumb at 70 to 89, and "Not Certified." with a thumb down under 70. For a total of 81 to 89, list the thumb as an open question until the creator confirms that range. If a score is missing, leave the line blank and ask.
+- **Catchphrase check:** add up the four scores. The line right after the total is "Certified!" with a thumb up at 90 or up, "Not Certified." with a sideways thumb at 70 to 89, and "Not Certified." with a thumb down under 70. If a score is missing, leave the line blank and ask.
 
 ## C. `boba_index_NNN_hooks.txt`
 5 hook options. Score each 1-5 on specificity, stakes, curiosity, brevity (≤ 10 words), searched noun; total /25. The score is a tiebreaker, not a target. Mark the recommendation.
